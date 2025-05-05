@@ -4,16 +4,25 @@ import { Facebook, Twitter, Instagram, Youtube, Linkedin } from "lucide-react";
 
 export function SiteFooter() {
     return (
-        <footer className="bg-gray-100 pt-12 pb-6">
-            <div className="container mx-auto px-4 md:px-6 lg:px-8">
-                <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <footer className="bg-black py-20 text-white">
+            <div className="mx-auto max-w-[85rem] px-4 md:px-6 lg:px-8">
+                <Link href="/" className="flex items-center">
+                    <Image
+                        src="/images/gmap-logo.png"
+                        alt="Koparion"
+                        width={1000}
+                        height={1000}
+                        className="h-16 w-auto"
+                    />
+                </Link>
+                <div className="mt-5 mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
                     <div>
-                        <h3 className="mb-4 text-lg font-bold">
+                        <h3 className="mb-4 text-lg font-medium">
                             LATEST TWEETS
                         </h3>
-                        <p className="mb-4 text-sm text-gray-600">
+                        <p className="mb-4 text-sm text-gray-400">
                             Check out our latest tweets and stay updated with
-                            what's happening in the world of books.
+                            what&apos;s happening in the world of books.
                         </p>
                         <div className="flex space-x-3">
                             <button className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f26522]">
@@ -35,10 +44,10 @@ export function SiteFooter() {
                     </div>
 
                     <div>
-                        <h3 className="mb-4 text-lg font-bold">
+                        <h3 className="mb-4 text-lg font-medium">
                             STAY CONNECTED
                         </h3>
-                        <div className="space-y-2 text-sm text-gray-600">
+                        <div className="space-y-2 text-sm text-gray-400">
                             <p>Address: 123 Main Street, New York, NY 10001</p>
                             <p>Phone: +1 234 567 8901</p>
                             <p>Email: info@koparion.com</p>
@@ -46,8 +55,8 @@ export function SiteFooter() {
                     </div>
 
                     <div>
-                        <h3 className="mb-4 text-lg font-bold">PRODUCTS</h3>
-                        <ul className="space-y-2 text-sm text-gray-600">
+                        <h3 className="mb-4 text-lg font-medium">PRODUCTS</h3>
+                        <ul className="space-y-2 text-sm text-gray-400">
                             <li>
                                 <Link
                                     href="/books"
@@ -92,8 +101,10 @@ export function SiteFooter() {
                     </div>
 
                     <div>
-                        <h3 className="mb-4 text-lg font-bold">OUR COMPANY</h3>
-                        <ul className="space-y-2 text-sm text-gray-600">
+                        <h3 className="mb-4 text-lg font-medium">
+                            OUR COMPANY
+                        </h3>
+                        <ul className="space-y-2 text-sm text-gray-400">
                             <li>
                                 <Link
                                     href="/about-us"
@@ -138,21 +149,11 @@ export function SiteFooter() {
                     </div>
                 </div>
 
-                <div className="border-t border-gray-300 pt-6">
+                <div className="border-t border-gray-700 pt-6">
                     <div className="flex flex-col items-center justify-between md:flex-row">
-                        <p className="mb-4 text-sm text-gray-600 md:mb-0">
-                            © 2025 Koparion Book Store. All Rights Reserved. By
-                            ThemeBeyond
+                        <p className="mb-4 text-sm text-gray-300 md:mb-0">
+                            © 2025 GMAP Publications. All Rights Reserved.
                         </p>
-                        <div className="flex space-x-2">
-                            <Image
-                                src="/placeholder.svg?height=30&width=200&text=Payment Methods"
-                                alt="Payment Methods"
-                                width={200}
-                                height={30}
-                                className="h-8 w-auto"
-                            />
-                        </div>
                     </div>
                 </div>
             </div>

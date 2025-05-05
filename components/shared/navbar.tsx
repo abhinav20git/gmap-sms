@@ -5,7 +5,6 @@ import { Search, ShoppingCart } from "lucide-react";
 export function SiteHeader() {
     return (
         <>
-            {/* Top Navigation Bar */}
             <div className="bg-[#f26522] py-1.5 text-xs text-white">
                 <div className="container mx-auto flex items-center justify-between px-4 md:px-6 lg:px-8">
                     <Link href="/" className="hover:underline">
@@ -25,7 +24,7 @@ export function SiteHeader() {
                             href="/books?category=children"
                             className="hover:underline"
                         >
-                            CHILDREN'S BOOKS
+                            CHILDREN&apos;S BOOKS
                         </Link>
                         <Link href="/contact-us" className="hover:underline">
                             CONTACT US
@@ -40,7 +39,6 @@ export function SiteHeader() {
                 </div>
             </div>
 
-            {/* Main Header */}
             <header className="bg-[#a8dadc] py-4 md:py-6">
                 <div className="container mx-auto px-4 md:px-6 lg:px-8">
                     <div className="flex flex-col items-center justify-between gap-4 md:flex-row">

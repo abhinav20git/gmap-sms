@@ -6,7 +6,6 @@ import Image from "next/image";
 import { Search, ShoppingCart, ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -21,7 +20,6 @@ export function SiteHeader() {
 
     return (
         <header className="w-full">
-            {/* Top bar */}
             <div className="flex items-center justify-between bg-orange-600/90 px-4 py-0.5 text-white">
                 <div className="flex items-center">
                     <DropdownMenu>
@@ -75,7 +73,7 @@ export function SiteHeader() {
                 </div>
             </div>
 
-            <header className="bg-teal-500/40 py-4 md:py-6">
+            <header className="bg-teal-600/40 py-4 md:py-6">
                 <div className=" max-w-[85rem] mx-auto px-4 md:px-6 lg:px-0">
                     <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
                         <div className="flex flex-1 justify-center md:justify-start">
@@ -94,7 +92,7 @@ export function SiteHeader() {
                             <div className="relative">
                                 <input
                                     type="text"
-                                    placeholder="Search..."
+                                    placeholder="Search your favourite books here..."
                                     className="w-full rounded-md border border-white bg-white px-4 py-2 pr-10"
                                 />
                                 <button className="absolute top-0 right-0 h-full rounded-r-md bg-[#f26522] px-3 text-white">
@@ -127,7 +125,6 @@ export function SiteHeader() {
                 </div>
             </header>
 
-            {/* Navigation */}
             {isMobile ? (
                 <div className="bg-black text-white">
                     <Button
@@ -468,7 +465,7 @@ function CustomNavigation() {
                                 </li>
                                 <li>
                                     <Link href="#" className="hover:underline">
-                                        Children's Books
+                                        Children&apos;s Books
                                     </Link>
                                 </li>
                             </ul>
@@ -618,7 +615,7 @@ function NavItemWithDropdown({
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
-            <button className="inline-flex items-center bg-black px-6 py-3 text-white hover:bg-orange-500/90">
+            <button className="inline-flex items-center bg-black cursor-pointer px-6 py-3 text-white hover:bg-orange-500/90">
                 {title} <ChevronDown className="ml-1 h-4 w-4" />
             </button>
 
