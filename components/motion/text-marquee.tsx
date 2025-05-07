@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, ReactNode } from "react";
 import {
     motion,
     useScroll,
@@ -13,7 +13,7 @@ import { wrap } from "@motionone/utils";
 import { cn } from "@/lib/utils";
 
 interface ParallaxProps {
-    children: string;
+    children: ReactNode;
     baseVelocity: number;
     clasname?: string;
     scrollDependent?: boolean; // Toggle scroll-dependent behavior
