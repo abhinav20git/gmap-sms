@@ -492,7 +492,7 @@ const discountVariants = {
     },
 };
 
-function BookCard({ book, index }: BookCardProps) {
+function BookCard({ book }: BookCardProps) {
     const [isHovered, setIsHovered] = useState(false);
     const isFeatured = book.id === 1;
 

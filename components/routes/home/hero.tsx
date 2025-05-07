@@ -53,8 +53,6 @@ import {
     Carousel,
     CarouselContent,
     CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
 } from "@/components/ui/carousel";
 import type { CarouselApi } from "@/components/ui/carousel";
 
@@ -86,14 +84,14 @@ const fadeLeft = {
     },
 };
 
-const fadeRight = {
-    hidden: { opacity: 0, x: -40 },
-    visible: {
-        opacity: 1,
-        x: 0,
-        transition: { duration: 0.6 },
-    },
-};
+// const fadeRight = {
+//     hidden: { opacity: 0, x: -40 },
+//     visible: {
+//         opacity: 1,
+//         x: 0,
+//         transition: { duration: 0.6 },
+//     },
+// };
 
 const swipeUp = {
     hidden: { opacity: 0, y: 50 },
@@ -104,14 +102,14 @@ const swipeUp = {
     },
 };
 
-const swipeDown = {
-    hidden: { opacity: 0, y: -50 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { type: "spring", stiffness: 100, damping: 15 },
-    },
-};
+// const swipeDown = {
+//     hidden: { opacity: 0, y: -50 },
+//     visible: {
+//         opacity: 1,
+//         y: 0,
+//         transition: { type: "spring", stiffness: 100, damping: 15 },
+//     },
+// };
 
 const swipeLeft = {
     hidden: { opacity: 0, x: 50 },
@@ -144,6 +142,8 @@ const staggerContainer = {
 export default function HeroCarousel() {
     const [api, setApi] = useState<CarouselApi>();
     const [current, setCurrent] = useState(0);
+
+    //eslint-disable-next-line @typescript-eslint/no-unused-vars
     const [count, setCount] = useState(0);
 
     useEffect(() => {
@@ -180,8 +180,6 @@ export default function HeroCarousel() {
             }}
         >
             <CarouselContent className="h-[600px]">
-               
-
                 {/* First Slide - Stacked Books Design */}
                 <CarouselItem>
                     <div className="flex h-full w-full flex-col items-center justify-between bg-gradient-to-r from-sky-100 to-amber-100 px-6 py-10 md:flex-row md:px-12">
@@ -365,20 +363,20 @@ export default function HeroCarousel() {
                             <motion.div
                                 className="h-[260px] w-[180px]"
                                 variants={swipeUp}
-                                animate={{ 
+                                animate={{
                                     y: [0, -27, 0],
                                     rotate: [0, 5, 0],
-                                    scale: [1, 1.05, 1]
+                                    scale: [1, 1.05, 1],
                                 }}
-                                transition={{ 
-                                    duration: 4, 
+                                transition={{
+                                    duration: 4,
                                     repeat: Infinity,
-                                    ease: "easeInOut"
+                                    ease: "easeInOut",
                                 }}
                                 whileHover={{
                                     scale: 1.1,
                                     rotate: 10,
-                                    transition: { duration: 0.3 }
+                                    transition: { duration: 0.3 },
                                 }}
                             >
                                 <Image
@@ -392,21 +390,21 @@ export default function HeroCarousel() {
                             <motion.div
                                 className="h-[260px] w-[180px]"
                                 variants={swipeUp}
-                                animate={{ 
+                                animate={{
                                     y: [0, -25, 0],
                                     rotate: [0, -5, 0],
-                                    scale: [1, 1.05, 1]
+                                    scale: [1, 1.05, 1],
                                 }}
                                 transition={{
                                     duration: 4,
                                     repeat: Infinity,
                                     delay: 0.5,
-                                    ease: "easeInOut"
+                                    ease: "easeInOut",
                                 }}
                                 whileHover={{
                                     scale: 1.1,
                                     rotate: -10,
-                                    transition: { duration: 0.3 }
+                                    transition: { duration: 0.3 },
                                 }}
                             >
                                 <Image
@@ -420,21 +418,21 @@ export default function HeroCarousel() {
                             <motion.div
                                 className="h-[260px] w-[180px]"
                                 variants={swipeUp}
-                                animate={{ 
+                                animate={{
                                     y: [0, -30, 0],
                                     rotate: [0, 5, 0],
-                                    scale: [1, 1.05, 1]
+                                    scale: [1, 1.05, 1],
                                 }}
                                 transition={{
                                     duration: 4,
                                     repeat: Infinity,
                                     delay: 1,
-                                    ease: "easeInOut"
+                                    ease: "easeInOut",
                                 }}
                                 whileHover={{
                                     scale: 1.1,
                                     rotate: 10,
-                                    transition: { duration: 0.3 }
+                                    transition: { duration: 0.3 },
                                 }}
                             >
                                 <Image
@@ -449,8 +447,8 @@ export default function HeroCarousel() {
                     </div>
                 </CarouselItem>
 
-                 {/* Third Slide - Rotating Books Design */}
-                 <CarouselItem>
+                {/* Third Slide - Rotating Books Design */}
+                <CarouselItem>
                     <div className="flex h-full w-full flex-col items-center justify-between bg-gradient-to-r from-purple-100 to-pink-100 px-6 py-10 md:flex-row md:px-12">
                         <motion.div
                             className="z-10 flex w-full flex-col space-y-6 px-20 md:w-1/2"
@@ -500,20 +498,20 @@ export default function HeroCarousel() {
                             <motion.div
                                 className="h-[260px] w-[180px]"
                                 variants={swipeRight}
-                                animate={{ 
+                                animate={{
                                     rotate: [0, 5, 0, -5, 0],
                                     y: [0, -15, 0],
-                                    scale: [1, 1.05, 1]
+                                    scale: [1, 1.05, 1],
                                 }}
-                                transition={{ 
-                                    duration: 5, 
+                                transition={{
+                                    duration: 5,
                                     repeat: Infinity,
-                                    ease: "easeInOut"
+                                    ease: "easeInOut",
                                 }}
                                 whileHover={{
                                     scale: 1.15,
                                     rotate: 15,
-                                    transition: { duration: 0.3 }
+                                    transition: { duration: 0.3 },
                                 }}
                             >
                                 <Image
@@ -527,21 +525,21 @@ export default function HeroCarousel() {
                             <motion.div
                                 className="h-[260px] w-[180px]"
                                 variants={swipeUp}
-                                animate={{ 
+                                animate={{
                                     rotate: [0, -5, 0, 5, 0],
                                     y: [0, -20, 0],
-                                    scale: [1, 1.05, 1]
+                                    scale: [1, 1.05, 1],
                                 }}
                                 transition={{
                                     duration: 5,
                                     repeat: Infinity,
                                     delay: 0.5,
-                                    ease: "easeInOut"
+                                    ease: "easeInOut",
                                 }}
                                 whileHover={{
                                     scale: 1.15,
                                     rotate: -15,
-                                    transition: { duration: 0.3 }
+                                    transition: { duration: 0.3 },
                                 }}
                             >
                                 <Image
@@ -555,21 +553,21 @@ export default function HeroCarousel() {
                             <motion.div
                                 className="h-[260px] w-[180px]"
                                 variants={swipeLeft}
-                                animate={{ 
+                                animate={{
                                     rotate: [0, 5, 0, -5, 0],
                                     y: [0, -25, 0],
-                                    scale: [1, 1.05, 1]
+                                    scale: [1, 1.05, 1],
                                 }}
                                 transition={{
                                     duration: 5,
                                     repeat: Infinity,
                                     delay: 1,
-                                    ease: "easeInOut"
+                                    ease: "easeInOut",
                                 }}
                                 whileHover={{
                                     scale: 1.15,
                                     rotate: 15,
-                                    transition: { duration: 0.3 }
+                                    transition: { duration: 0.3 },
                                 }}
                             >
                                 <Image

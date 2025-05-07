@@ -155,16 +155,16 @@ export default function PreorderSection() {
         },
     };
 
-    const optionsVariants = {
-        hidden: { opacity: 0, height: 0 },
-        visible: {
-            opacity: 1,
-            height: "auto",
-            transition: {
-                duration: 0.3,
-            },
-        },
-    };
+    // const optionsVariants = {
+    //     hidden: { opacity: 0, height: 0 },
+    //     visible: {
+    //         opacity: 1,
+    //         height: "auto",
+    //         transition: {
+    //             duration: 0.3,
+    //         },
+    //     },
+    // };
 
     // Render star ratings
     const renderRating = (rating: number) => {
@@ -197,7 +197,7 @@ export default function PreorderSection() {
             >
                 <div className="mb-10 flex items-center justify-between">
                     <motion.h2
-                        className="text-4xl font-medium md:text-5xl text-gray-900"
+                        className="text-4xl font-medium text-gray-900 md:text-5xl"
                         variants={titleVariants}
                     >
                         Pre-order now
@@ -220,7 +220,7 @@ export default function PreorderSection() {
                     {preorderBooks.map((book) => (
                         <motion.div
                             key={book.id}
-                            className="overflow-hidden relative rounded-lg bg-white"
+                            className="relative overflow-hidden rounded-lg bg-white"
                             variants={itemVariants}
                             onHoverStart={() => setHoveredBook(book.id)}
                             onHoverEnd={() => setHoveredBook(null)}
@@ -354,7 +354,7 @@ export default function PreorderSection() {
                                                     transition={{
                                                         duration: 0.2,
                                                     }}
-                                                    className=" absolute bottom-0 right-0"
+                                                    className="absolute right-0 bottom-0"
                                                 >
                                                     <Button className="cursor-pointer rounded-full bg-green-600 hover:bg-green-700">
                                                         <Plus className="mr-1 h-4 w-4" />{" "}

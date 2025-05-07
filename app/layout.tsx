@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SplashScreen } from "@/components/splash-screen";
+// import { SplashScreen } from "@/components/splash-screen";
 
 export const metadata: Metadata = {
     title: "Create Next App",
