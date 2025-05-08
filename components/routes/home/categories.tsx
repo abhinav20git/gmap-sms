@@ -192,17 +192,6 @@ const books = {
 
             rating: 4,
         },
-        {
-            id: 4,
-            title: "The Amazing Adventures Of Kavalier & Clay",
-            author: "Warren Graham",
-            price: 56.45,
-            originalPrice: 73.78,
-            image: "/images/s2.png",
-
-            rating: 4,
-            discount: "-23%",
-        },
     ],
     onSale: [
         {
@@ -339,15 +328,24 @@ export default function Home() {
                     <AnimatePresence mode="wait">
                         <motion.div key={activeTab} className="w-full">
                             <TabsContent value="popular">
-                                <BookSection books={books.popular} />
+                                <BookSection
+                                    books={books.popular}
+                                    value={"popular"}
+                                />
                             </TabsContent>
 
                             <TabsContent value="onSale">
-                                <BookSection books={books.onSale} />
+                                <BookSection
+                                    books={books.onSale}
+                                    value={"onSale"}
+                                />
                             </TabsContent>
 
                             <TabsContent value="topRated">
-                                <BookSection books={books.topRated} />
+                                <BookSection
+                                    books={books.topRated}
+                                    value={"topRated"}
+                                />
                             </TabsContent>
                         </motion.div>
                     </AnimatePresence>
@@ -371,6 +369,7 @@ interface Book {
 
 interface BookSectionProps {
     books: Book[];
+    value: string;
 }
 
 const container = {
@@ -384,10 +383,12 @@ const container = {
     },
 };
 
-function BookSection({ books }: BookSectionProps) {
+function BookSection({ books, value }: BookSectionProps) {
     return (
         <motion.div
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
+            className={`grid grid-cols-1 gap-6 lg:grid-cols-${
+                value === "popular" ? "4" : "4"
+            }`}
             variants={container}
             initial="hidden"
             animate="show"
@@ -492,13 +493,15 @@ const discountVariants = {
     },
 };
 
-function BookCard({ book }: BookCardProps) {
+function BookCard({ book, index }: BookCardProps) {
     const [isHovered, setIsHovered] = useState(false);
     const isFeatured = book.id === 1;
 
     return (
         <motion.div
-            className="relative h-full overflow-hidden rounded-lg transition-all duration-300"
+            className={`relative h-full overflow-hidden rounded-lg transition-all duration-300 ${
+                index === 0 && isFeatured ? "col-span-2" : ""
+            }`}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             variants={item}
