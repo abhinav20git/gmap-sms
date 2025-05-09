@@ -41,7 +41,7 @@ export function SplashScreen() {
         };
     }, []);
 
-    return (
+    return ( // da
         <div
             className={cn(
                 "fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black transition-opacity duration-500",
