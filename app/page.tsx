@@ -313,9 +313,7 @@ export default function Home() {
                                 Our Location
                             </h3>
                             <p className="text-gray-300">
-                                123 Education Street
-                                <br />
-                                Knowledge City, KN 12345
+                            734, Kasba Peth, Pune Maharashtra, 411011
                             </p>
                         </div>
 
@@ -327,9 +325,7 @@ export default function Home() {
                                 Call Us
                             </h3>
                             <p className="text-gray-300">
-                                +1 (123) 456-7890
-                                <br />
-                                +1 (987) 654-3210
+                               +91 XXXXXXXX
                             </p>
                         </div>
 
@@ -341,9 +337,7 @@ export default function Home() {
                                 Email Us
                             </h3>
                             <p className="text-gray-300">
-                                info@gmappublication.com
-                                <br />
-                                sales@gmappublication.com
+                                gmappublication@gmail.com
                             </p>
                         </div>
                     </div>
@@ -423,9 +417,17 @@ export default function Home() {
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
                         <div>
-                            <div className="mb-6 flex items-center">
-                                <BookOpen className="mr-2 h-8 w-8 text-[#F2C94C]" />
-                                <span className="text-2xl font-bold">GMAP</span>
+                            <div className="mb-6 flex items-center ">
+                                {/* <BookOpen className="mr-2 h-8 w-8 text-[#F2C94C]" />
+                                <span className="text-2xl font-bold">GMAP</span> */}
+                                                            <Image
+                                                                src="/images/gmap-logo.png"
+                                                                alt="MAP Publications"
+                                                                width={1000}
+                                                                height={400}
+                                                                priority
+                                                                className="w-1/2 h-20 object-contain"
+                                                            />
                             </div>
                             <p className="mb-6 text-gray-300">
                                 Providing quality educational resources for
@@ -589,20 +591,19 @@ export default function Home() {
                                 <li className="flex items-start">
                                     <MapPin className="mt-1 mr-3 h-5 w-5 flex-shrink-0 text-[#F2C94C]" />
                                     <span className="text-gray-300">
-                                        123 Education Street, Knowledge City, KN
-                                        12345
+                                        734, Kasba Peth, Pune Maharashtra, 411011
                                     </span>
                                 </li>
                                 <li className="flex items-center">
                                     <Phone className="mr-3 h-5 w-5 flex-shrink-0 text-[#F2C94C]" />
                                     <span className="text-gray-300">
-                                        +1 (123) 456-7890
+                                        +91 XXXXXXX
                                     </span>
                                 </li>
                                 <li className="flex items-center">
                                     <Mail className="mr-3 h-5 w-5 flex-shrink-0 text-[#F2C94C]" />
                                     <span className="text-gray-300">
-                                        info@gmappublication.com
+                                    gmappublication@gmail.com
                                     </span>
                                 </li>
                             </ul>

@@ -336,13 +336,13 @@ export default function Footer() {
                             className="mb-2 text-xl font-bold text-amber-500"
                             variants={itemVariants}
                         >
-                            +1 (800) - 4635
+                            +91 XXXXX
                         </motion.div>
                         <motion.div
                             className="text-gray-600"
                             variants={itemVariants}
                         >
-                            contact@example.com
+                            gmappublication@gmail.com
                         </motion.div>
                     </motion.div>
 

@@ -147,11 +147,11 @@ export default function FlipBook() {
                     <div className="back cover">
                         <h3>Contact Us</h3>
                         <p>
-                            Email: info@gmappublication.com
+                            Email: gmappublication@gmail.com
                             <br />
-                            Phone: +1 (123) 456-7890
+                            Phone: +91 89237823423
                             <br />
-                            Address: 123 Education Street, Knowledge City
+                            Address: 734, Kasba Peth, Pune Maharashtra, 411011
                         </p>
                     </div>
                 </div>

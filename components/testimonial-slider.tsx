@@ -9,7 +9,7 @@ const testimonials = [
     id: 1,
     content:
       "GMAP Publication's textbooks have transformed my teaching experience. The content is well-structured, engaging, and perfectly aligned with the curriculum. My students love the colorful illustrations and interactive exercises.",
-    author: "Sarah Johnson",
+    author: "Aman G.",
     role: "Primary School Teacher",
     avatar: "https://res.cloudinary.com/dphulm0s9/image/upload/v1739106438/a2.jpg",
   },
@@ -17,7 +17,7 @@ const testimonials = [
     id: 2,
     content:
       "As a parent, I've seen a significant improvement in my child's interest in learning since we started using GMAP books. The content is presented in such an engaging way that my daughter actually looks forward to studying!",
-    author: "Michael Chen",
+    author: "Rahul Sharma",
     role: "Parent of Grade 4 Student",
     avatar: "https://res.cloudinary.com/dphulm0s9/image/upload/v1739106438/a1.jpg",
   },
@@ -25,7 +25,7 @@ const testimonials = [
     id: 3,
     content:
       "The science textbooks from GMAP Publication are exceptional. They explain complex concepts in simple terms and include practical experiments that can be done with everyday materials. This hands-on approach has made science the favorite subject in my classroom.",
-    author: "Dr. Robert Williams",
+    author: "Mr. Deepak",
     role: "Science Department Head",
     avatar: "https://res.cloudinary.com/dphulm0s9/image/upload/v1739106438/a3.jpg",
   },
