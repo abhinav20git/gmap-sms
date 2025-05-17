@@ -1,0 +1,169 @@
+/* Enhanced Book Category Page Styles */
+
+/* Video player styles */
+.video-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.video-progress-bar {
+  height: 100%;
+  background: #f2c94c;
+  transition: width 0.1s linear;
+}
+
+.video-controls {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-container:hover .video-controls {
+  opacity: 1;
+}
+
+/* 3D Book effect for modal */
+.book-3d-container {
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.book-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-30deg);
+  transition: transform 1s ease;
+  animation: book-float 3s ease-in-out infinite;
+}
+
+.book-3d:hover {
+  transform: rotateY(-15deg);
+}
+
+.book-3d-front,
+.book-3d-back,
+.book-3d-spine {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.book-3d-front {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.2);
+  transform: translateZ(10px);
+}
+
+.book-3d-back {
+  width: 100%;
+  height: 100%;
+  background: #f0f0f0;
+  border-radius: 2px;
+  transform: translateZ(-10px) rotateY(180deg);
+}
+
+.book-3d-spine {
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(to right, #eb5757, #f2c94c);
+  transform: rotateY(90deg) translateZ(-10px) translateX(-10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-3d-spine-title {
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes book-float {
+  0% {
+    transform: rotateY(-30deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(-30deg) translateY(-10px);
+  }
+  100% {
+    transform: rotateY(-30deg) translateY(0);
+  }
+}
+
+/* Connected UI elements */
+.bg-gradient-radial {
+  background: radial-gradient(circle at center, var(--tw-gradient-from) 0%, var(--tw-gradient-to) 100%);
+}
+
+/* Transform styles for 3D effects */
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.rotate-y-neg180 {
+  transform: rotateY(-180deg);
+}
+
+/* Enhanced section transitions */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+section::after {
+  content: "";
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: inherit;
+  transform: skewY(-3deg);
+  z-index: -1;
+}
+
+/* Series section styles */
+.bg-red-500 {
+  background-color: #eb5757;
+}
+
+.bg-yellow-500 {
+  background-color: #f2c94c;
+}
+
+.bg-blue-500 {
+  background-color: #2f80ed;
+}
+
+.bg-green-500 {
+  background-color: #27ae60;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}

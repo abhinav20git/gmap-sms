@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Header from "@/components/header";
+import { ThemeProvider } from "@/components/theme-provider";
+import PenCursor from "@/components/pen-cursor";
 // import { SplashScreen } from "@/components/splash-screen";
 
 export const metadata: Metadata = {
@@ -15,8 +18,12 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={`antialiased`}>
-                {/* <SplashScreen/> */}
-                {children}
+                <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          <Header />
+          <main>
+                {children}<PenCursor />
+                </main>
+        </ThemeProvider>
             </body>
         </html>
     );

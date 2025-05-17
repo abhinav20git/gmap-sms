@@ -57,49 +57,49 @@ export default function Home() {
             </div> */}
 
             {/* Hero Section */}
-            <section className="relative z-20 flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
-                <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1A202C] to-[#2D3748] opacity-10"></div>
-                <div className="container mx-auto">
-                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-                        <div className="space-y-6">
-                            <div className="inline-block transform rounded-full bg-[#F2C94C] px-3 py-1 text-sm font-medium text-white shadow-lg transition-transform duration-300 hover:scale-105">
-                                Educational Excellence
-                            </div>
-                            <h1 className="text-5xl leading-tight font-bold md:text-7xl">
-                                <span className="text-[#2D3748]">Shaping</span>{" "}
-                                <span className="text-[#EB5757]">Minds</span>{" "}
-                                <span className="text-[#F2C94C]">Through</span>{" "}
-                                <span className="text-[#2D3748]">Books</span>
-                            </h1>
-                            <p className="max-w-lg text-lg text-gray-600 md:text-xl">
-                                GMAP Publication offers a comprehensive
-                                collection of educational books for students
-                                from Kindergarten to 12th grade.
-                            </p>
-                            <div className="flex flex-wrap gap-4">
-                                <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
-                                    Explore Collection
-                                </Button>
-                                <Button
-                                    variant="outline"
-                                    className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
-                                >
-                                    About Us
-                                </Button>
-                            </div>
-                        </div>
-                        <div className="relative">
-                            {/* Replace the static book design with the 3D FlipBook */}
-                            <FlipBook />
-                        </div>
-                    </div>
+            <section className="relative z-20 flex flex-col items-center justify-center overflow-hidden px-4 py-16 sm:px-6 lg:px-8 lg:min-h-screen">
+
+    <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1A202C] to-[#2D3748] opacity-10"></div>
+    <div className="container mx-auto">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            <div className="space-y-6 text-center lg:text-left pt-12 sm:pt-0">
+                <div className="inline-block transform rounded-full bg-[#F2C94C] px-3 py-1 text-sm font-medium text-white shadow-lg transition-transform duration-300 hover:scale-105">
+                    Educational Excellence
                 </div>
-                <div className="absolute right-0 bottom-10 left-0 flex justify-center">
-                    <a href="#about" className="animate-bounce">
-                        <ChevronRight className="h-10 w-10 rotate-90 transform text-[#F2C94C]" />
-                    </a>
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-snug font-bold">
+                    <span className="text-[#2D3748]">Shaping</span>{" "}
+                    <span className="text-[#EB5757]">Minds</span>{" "}
+                    <span className="text-[#F2C94C]">Through</span>{" "}
+                    <span className="text-[#2D3748]">Books</span>
+                </h1>
+                <p className="mx-auto max-w-md sm:max-w-lg text-base sm:text-lg text-gray-600">
+                    GMAP Publication offers a comprehensive collection of educational books for students from Kindergarten to 12th grade.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
+                        Explore Collection
+                    </Button>
+                    <Button
+                        variant="outline"
+                        className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
+                    >
+                        About Us
+                    </Button>
                 </div>
-            </section>
+            </div>
+            <div className="relative hidden sm:block">
+                {/* Show FlipBook only on larger screens */}
+                <FlipBook />
+            </div>
+        </div>
+    </div>
+    <div className="absolute right-0 bottom-5 left-0 flex justify-center ">
+        <a href="#about" className="animate-bounce">
+            <ChevronRight className="h-8 w-8 rotate-90 transform text-[#F2C94C]" />
+        </a>
+    </div>
+</section>
+
 
             {/* About Section */}
             <section id="about" className="relative z-20 py-24">

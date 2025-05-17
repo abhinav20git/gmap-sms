@@ -1,69 +1,78 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Sample book data
-const books = [
-    {
-        id: 1,
-        title: "Mathematics Mastery",
-        grade: "Grade 3",
-        description:
-            "A comprehensive mathematics textbook with interactive exercises and problem-solving techniques.",
-        cover: "/images/1.png",
-    },
-    {
-        id: 2,
-        title: "Science Explorer",
-        grade: "Grade 5",
-        description:
-            "Discover the wonders of science with experiments, illustrations, and engaging content.",
-        cover: "/images/2.png",
-    },
-    {
-        id: 3,
-        title: "English Literature",
-        grade: "Grade 7",
-        description:
-            "Explore classic and contemporary literature with comprehensive analysis and exercises.",
-        cover: "/images/3.png",
-    },
-    {
-        id: 4,
-        title: "History Chronicles",
-        grade: "Grade 9",
-        description:
-            "Journey through time with detailed historical accounts, maps, and primary sources.",
-        cover: "/images/4.png",
-    },
-    {
-        id: 5,
-        title: "Geography World",
-        grade: "Grade 6",
-        description:
-            "Explore the world's landscapes, cultures, and environments with detailed maps and illustrations.",
-        cover: "/images/5.png",
-    },
-    {
-        id: 6,
-        title: "Computer Science",
-        grade: "Grade 10",
-        description:
-            "Learn programming, algorithms, and computer concepts with practical examples.",
-        cover: "/images/6.png",
-    },
-];
-
+// const books = [
+//     {
+//         id: 1,
+//         title: "Mathematics Mastery",
+//         grade: "Grade 3",
+//         description:
+//             "A comprehensive mathematics textbook with interactive exercises and problem-solving techniques.",
+//         cover: "/images/1.png",
+//     },
+//     {
+//         id: 2,
+//         title: "Science Explorer",
+//         grade: "Grade 5",
+//         description:
+//             "Discover the wonders of science with experiments, illustrations, and engaging content.",
+//         cover: "/images/2.png",
+//     },
+//     {
+//         id: 3,
+//         title: "English Literature",
+//         grade: "Grade 7",
+//         description:
+//             "Explore classic and contemporary literature with comprehensive analysis and exercises.",
+//         cover: "/images/3.png",
+//     },
+//     {
+//         id: 4,
+//         title: "History Chronicles",
+//         grade: "Grade 9",
+//         description:
+//             "Journey through time with detailed historical accounts, maps, and primary sources.",
+//         cover: "/images/4.png",
+//     },
+//     {
+//         id: 5,
+//         title: "Geography World",
+//         grade: "Grade 6",
+//         description:
+//             "Explore the world's landscapes, cultures, and environments with detailed maps and illustrations.",
+//         cover: "/images/5.png",
+//     },
+//     {
+//         id: 6,
+//         title: "Computer Science",
+//         grade: "Grade 10",
+//         description:
+//             "Learn programming, algorithms, and computer concepts with practical examples.",
+//         cover: "/images/6.png",
+//     },
+// ];
+interface Book {
+    id: number;
+    title: string;
+    grade: string;
+    description: string;
+    coverImage: string;
+    price: string;
+    category: string;
+}
 export default function BookShowcase() {
+    const [books, setBooks] = useState<Book[]>([]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedBook, setSelectedBook] = useState<number | null>(null);
 
     const booksPerPage = 3;
     const totalPages = Math.ceil(books.length / booksPerPage);
-
+    
     const nextSlide = () => {
         setCurrentIndex((prevIndex) =>
             prevIndex + booksPerPage >= books.length
@@ -81,7 +90,23 @@ export default function BookShowcase() {
     };
 
     const visibleBooks = books.slice(currentIndex, currentIndex + booksPerPage);
-
+    useEffect(() => {
+            const fetchBooks = async () => {
+                try {
+                    const res = await fetch(`/api/books?featured=true&limit=6`);
+                    console.log("Response status:", res.status);
+                    const data = await res.json();
+                    console.log("Data received:", data);
+                    const firstSixBooks = data.slice(0, 6);
+                    setBooks(firstSixBooks);
+                    // setBooks(data);
+                } catch (error) {
+                    console.error("Failed to fetch books", error);
+                }
+            };
+    
+            fetchBooks();
+        }, []);
     return (
         <div className="relative">
             <div className="mb-8 flex items-center justify-between">
@@ -110,14 +135,15 @@ export default function BookShowcase() {
                 {visibleBooks.map((book) => (
                     <div key={book.id} className="group">
                         <div
-                            className="relative h-[26rem] transform cursor-pointer overflow-hidden rounded-lg shadow-xl transition-transform duration-300 group-hover:scale-105"
+                            className="   relative h-[26rem] transform cursor-pointer overflow-hidden rounded-lg shadow-xl transition-transform duration-300 group-hover:scale-105"
                             onClick={() => setSelectedBook(book.id)}
                         >
                             <Image
-                                src={book.cover || "/placeholder.svg"}
+                                src={book.coverImage || "/placeholder.svg"}
                                 alt={book.title}
                                 fill
-                                className="object-cover"
+                                className="object-contain bg-white"
+                                
                             />
                             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                                 <h4 className="text-xl font-bold text-white">
@@ -179,7 +205,7 @@ export default function BookShowcase() {
                                         src={
                                             books.find(
                                                 (b) => b.id === selectedBook,
-                                            )?.cover || ""
+                                            )?.coverImage || ""
                                         }
                                         alt={
                                             books.find(

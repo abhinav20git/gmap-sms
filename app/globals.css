@@ -363,3 +363,18 @@
     color: hsl(200, 30%, 98%);
   }
   
+  
+/* Hide cursor on clickable elements to use our custom cursor */
+a,
+button,
+input,
+textarea,
+select,
+[role="button"] {
+  cursor: none;
+}
+
+/* Ensure the cursor works on all elements */
+* {
+  cursor: none;
+}

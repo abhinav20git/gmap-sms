@@ -1,0 +1,405 @@
+
+@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+
+    /* Custom GMAP colors */
+    --gmap-red: 0 83% 63%;
+    --gmap-yellow: 39 89% 62%;
+    --gmap-navy: 222 25% 23%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add these custom styles at the end of the file */
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(90deg, #eb5757 0%, #f2c94c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Enhanced shadows */
+.shadow-enhanced {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Smooth transitions */
+.transition-all-smooth {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f2c94c;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e6b93c;
+}
+
+/* 3D FlipBook Styles */
+.book-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 500px;
+  perspective: 1000px;
+}
+
+.book {
+  position: relative;
+  display: flex;
+  margin: auto;
+  width: 320px;
+  /* Let pointer events go through pages of lower Z than .book */
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition: translate 1s;
+  translate: calc(min(var(--c), 1) * 50%) 0%;
+  /* Incline on the X axis for pages preview */
+  rotate: 1 0 0 30deg;
+  counter-reset: page -1;
+}
+
+.book a {
+  color: inherit;
+}
+
+.page {
+  /* Don't go below thickness 0.5 or the pages might transpare */
+  --thickness: 4;
+  flex: none;
+  display: flex;
+  width: 100%;
+  font-size: 14px;
+  /* Allow pointer events on pages */
+  pointer-events: all;
+  user-select: none;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1s, rotate 1s ease-in calc((min(var(--i), var(--c)) - max(var(--i), var(--c))) * 50ms);
+  translate: calc(var(--i) * -100%) 0px 0px;
+  transform: translateZ(calc((var(--c) - var(--i) - 0.5) * calc(var(--thickness) * 0.23cqmin)));
+  rotate: 0 1 0 calc(clamp(0, var(--c) - var(--i), 1) * -180deg);
+  box-shadow: 0em 0.5em 1em -0.2em rgba(0, 0, 0, 0.2);
+}
+
+.front,
+.back {
+  position: relative;
+  flex: none;
+  width: 100%;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background-color: #fff;
+  /* Fix backface visibility Firefox: */
+  translate: 0px;
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: space-between;
+  padding: 2em;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.front:has(.page-image),
+.back:has(.page-image) {
+  padding: 0;
+}
+
+.page-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front::after,
+.back::after {
+  position: absolute;
+  bottom: 1em;
+  counter-increment: page;
+  content: counter(page) ".";
+  font-size: 0.8em;
+}
+
+.cover::after {
+  content: "";
+}
+
+.front::after {
+  right: 1em;
+}
+
+.front {
+  background: linear-gradient(to left, #f7f7f7 80%, #eee 100%);
+  border-radius: 0.1em 0.5em 0.5em 0.1em;
+}
+
+.back {
+  translate: -100% 0;
+  rotate: 0 1 0 180deg;
+}
+
+.back::after {
+  left: 1em;
+}
+
+.back {
+  background-image: linear-gradient(to right, #f7f7f7 80%, #eee 100%);
+  border-radius: 0.5em 0.1em 0.1em 0.5em;
+}
+
+.cover {
+  background: radial-gradient(
+      circle farthest-corner at 80% 20%,
+      hsla(150, 80%, 20%, 0.3) 0%,
+      hsla(170, 60%, 10%, 0.1) 100%
+    ), hsl(231, 32%, 29%) url("/placeholder.svg?height=900&width=800&text=GMAP+Publication") 50% / cover;
+  color: hsl(200, 30%, 98%);
+}
+
+/* Book content styling */
+.book h1 {
+  font-size: 2em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+}
+
+.book h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  color: #eb5757;
+}
+
+.book h3 {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+}
+
+.book p {
+  margin-bottom: 1em;
+}
+
+/* GMAP specific styling */
+.front.cover h1 {
+  color: #f2c94c;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.back.cover {
+  background: radial-gradient(
+      circle farthest-corner at 80% 20%,
+      hsla(150, 80%, 20%, 0.3) 0%,
+      hsla(170, 60%, 10%, 0.1) 100%
+    ), hsl(231, 32%, 29%) url("/placeholder.svg?height=900&width=800&text=Contact+Us") 50% / cover;
+  color: hsl(200, 30%, 98%);
+}
+
+/* Navbar Book Stack Effect */
+.book-stack {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+
+.book-stack .book {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  transform-origin: bottom left;
+  transition: all 0.3s ease;
+}
+
+.book-stack .book-1 {
+  background: #eb5757;
+  transform: translateX(0) translateY(0) rotate(0deg);
+  z-index: 3;
+}
+
+.book-stack .book-2 {
+  background: #f2c94c;
+  transform: translateX(4px) translateY(-4px) rotate(0deg);
+  z-index: 2;
+}
+
+.book-stack .book-3 {
+  background: #2d3748;
+  transform: translateX(8px) translateY(-8px) rotate(0deg);
+  z-index: 1;
+}
+
+/* Book stack hover animation */
+nav:hover .book-stack .book-1 {
+  transform: translateX(0) translateY(0) rotate(-5deg);
+}
+
+nav:hover .book-stack .book-2 {
+  transform: translateX(4px) translateY(-4px) rotate(-10deg);
+}
+
+nav:hover .book-stack .book-3 {
+  transform: translateX(8px) translateY(-8px) rotate(-15deg);
+}
+
+/* Book dropdown effect */
+.book-dropdown {
+  position: relative;
+  overflow: hidden;
+}
+
+.book-dropdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #eb5757, #f2c94c);
+}
+
+.book-dropdown .book-page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 20px 0;
+  border-color: transparent #f0f0f0 transparent transparent;
+  transition: all 0.3s ease;
+}
+
+.book-dropdown:hover .book-page {
+  border-width: 0 30px 30px 0;
+}
+
+/* Add padding to the main content to account for fixed navbar */
+main {
+  padding-top: 80px;
+}
+
+/* Mobile responsiveness adjustments */
+@media (max-width: 768px) {
+  .book-container {
+    height: 400px;
+  }
+
+  .book {
+    width: 280px;
+  }
+}
+
+
+/* Hide cursor on clickable elements to use our custom cursor */
+a,
+button,
+input,
+textarea,
+select,
+[role="button"] {
+  cursor: none;
+}
+
+/* Ensure the cursor works on all elements */
+* {
+  cursor: none;
+}
