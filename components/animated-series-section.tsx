@@ -102,7 +102,9 @@ export default function AnimatedSeriesSection({
                     return (
                         <div
                             key={section.id}
-                            ref={(el) => (sectionRefs.current[index] = el)}
+                            ref={(el) => {
+                            sectionRefs.current[index] = el;
+}}
                             className="scroll-mt-24"
                         >
                             <SectionContent

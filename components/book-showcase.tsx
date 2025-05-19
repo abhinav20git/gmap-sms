@@ -116,14 +116,14 @@ export default function BookShowcase() {
                 <div className="flex space-x-2">
                     <button
                         onClick={prevSlide}
-                        className="rounded-full border border-white/20 bg-white/10 p-2 shadow-md backdrop-blur-sm transition-colors duration-300 hover:bg-white/20"
+                        className="rounded-full border border-white/20 bg-gray-700 p-2 shadow-md backdrop-blur-sm transition-colors duration-300 hover:bg-white/20"
                         aria-label="Previous books"
                     >
                         <ChevronLeft className="h-6 w-6 text-white" />
                     </button>
                     <button
                         onClick={nextSlide}
-                        className="rounded-full border border-white/20 bg-white/10 p-2 shadow-md backdrop-blur-sm transition-colors duration-300 hover:bg-white/20"
+                        className="rounded-full border border-white/20 bg-gray-700 p-2 shadow-md backdrop-blur-sm transition-colors duration-300 hover:bg-white/20"
                         aria-label="Next books"
                     >
                         <ChevronRight className="h-6 w-6 text-white" />
@@ -142,7 +142,7 @@ export default function BookShowcase() {
                                 src={book.coverImage || "/placeholder.svg"}
                                 alt={book.title}
                                 fill
-                                className="object-contain bg-white"
+                                className=" bg-white flex items-center justify-center"
                                 
                             />
                             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -150,7 +150,7 @@ export default function BookShowcase() {
                                     {book.title}
                                 </h4>
                                 <p className="mt-2 text-sm text-white/80">
-                                    {book.grade}
+                                    Grade {book.grade}
                                 </p>
                                 <Button className="mt-4 bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
                                     <BookOpen className="mr-2 h-4 w-4" />
@@ -159,13 +159,13 @@ export default function BookShowcase() {
                             </div>
                         </div>
                         <div className="mt-4">
-                            <h4 className="text-lg font-bold text-white">
+                            <h4 className="text-lg font-bold text-black ">
                                 {book.title}
                             </h4>
-                            <p className="text-sm font-medium text-[#EB5757]">
-                                {book.grade}
+                            <p className="text-lg font-medium text-[#EB5757]">
+                               Grade {book.grade}
                             </p>
-                            <p className="mt-2 line-clamp-2 text-sm text-gray-300">
+                            <p className="mt-2 line-clamp-2 text-sm text-gray-800">
                                 {book.description}
                             </p>
                         </div>
@@ -213,7 +213,7 @@ export default function BookShowcase() {
                                             )?.title || ""
                                         }
                                         fill
-                                        className="object-cover"
+                                        className="bg-white flex items-center justify-center"
                                     />
                                 </div>
                                 <div className="flex-1">
@@ -225,7 +225,7 @@ export default function BookShowcase() {
                                         }
                                     </h3>
                                     <p className="mt-1 font-medium text-[#EB5757]">
-                                        {
+                                        Grade {
                                             books.find(
                                                 (b) => b.id === selectedBook,
                                             )?.grade
@@ -266,17 +266,7 @@ export default function BookShowcase() {
                                                 </li>
                                             </ul>
                                         </div>
-                                        <div className="mt-6 flex flex-wrap gap-4">
-                                            <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
-                                                Order Now
-                                            </Button>
-                                            <Button
-                                                variant="outline"
-                                                className="border-[#F2C94C] text-[#F2C94C] hover:bg-[#F2C94C] hover:text-white"
-                                            >
-                                                Download Sample
-                                            </Button>
-                                        </div>
+                                        
                                     </div>
                                 </div>
                             </div>

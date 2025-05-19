@@ -7,6 +7,12 @@ import Image from "next/image"
 import { Play, Pause, Volume2, VolumeX, Maximize, Minimize } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
+declare global {
+  interface Window {
+    YT: any;
+    onYouTubeIframeAPIReady: () => void;
+  }
+}
 
 interface EnhancedCategoryHeroProps {
   category: string

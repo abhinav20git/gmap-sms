@@ -182,9 +182,9 @@ export default function Home() {
 
                     <GradeSelector />
 
-                    <div className="mt-16">
+                    {/* <div className="mt-16">
                         <BookShowcase />
-                    </div>
+                    </div> */}
                 </div>
             </section>
 
@@ -203,8 +203,8 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-                        {[1, 2, 3, 4].map((book) => (
+                    <div className="mt-10">
+                        {/* {[1, 2, 3, 4].map((book) => (
                             <div key={book} className="group">
                                 <div className="relative mb-4 h-80 overflow-hidden rounded-lg shadow-xl transition-shadow duration-300 group-hover:shadow-2xl">
                                     <Image
@@ -229,14 +229,15 @@ export default function Home() {
                                     interactive exercises
                                 </p>
                             </div>
-                        ))}
+                        ))} */}
+                         <BookShowcase />
                     </div>
-
+{/* 
                     <div className="mt-12 text-center">
                         <Button className="h-auto bg-[#2D3748] px-8 py-6 text-lg text-white shadow-lg hover:bg-[#1A202C]">
                             View All Books
                         </Button>
-                    </div>
+                    </div> */}
                 </div>
             </section>
 

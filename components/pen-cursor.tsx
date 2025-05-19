@@ -397,7 +397,8 @@ export default function PenCursor() {
           element.closest("a") ||
           element.closest("button") ||
           getComputedStyle(element).cursor === "pointer"
-        setIsHovering(clickable)
+        // setIsHovering(clickable)
+        setIsHovering(!!clickable)
       } else {
         setIsHovering(false)
       }
