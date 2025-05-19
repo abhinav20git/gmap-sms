@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,8 +18,38 @@ import NewsletterSignup from "@/components/newsletter-signup";
 import GradeSelector from "@/components/grade-selector";
 import FlipBook from "@/components/flip-book";
 import Header from "@/components/header";
+import { useEffect, useState } from "react";
+
+interface Book {
+    id: number;
+    title: string;
+    grade: string;
+    description: string;
+    coverImage: string;
+    price: string;
+    category: string;
+}
 
 export default function Home() {
+    const [books, setBooks] = useState<Book[]>([]);
+    const [selectedBook, setSelectedBook] = useState<number | null>(null);
+    useEffect(() => {
+        const fetchBooks = async () => {
+            try {
+                const res = await fetch(`/api/books?featured=true&limit=4`);
+                console.log("Response status:", res.status);
+                const data = await res.json();
+                console.log("Data received:", data);
+                const firstSixBooks = data.slice(2, 6);
+                setBooks(firstSixBooks);
+                // setBooks(data);
+            } catch (error) {
+                console.error("Failed to fetch books", error);
+            }
+        };
+
+        fetchBooks();
+    }, []);
     return (
         <div className="relative overflow-hidden bg-white">
             <Header />
@@ -27,79 +58,50 @@ export default function Home() {
             <div className="absolute top-[30%] right-0 z-0 h-[70%] w-1/4 -skew-x-12 bg-[#FFF5E1]" />
             <div className="absolute top-[60%] left-0 z-0 h-[40%] w-1/5 -skew-x-12 bg-[#FFEDD5]" />
 
-            {/* Floating book elements */}
-            {/* <div className="absolute top-[15%] right-[10%] z-10 h-40 w-32 rotate-12 opacity-20">
-                <Image
-                    src="/images/s1.png"
-                    width={128}
-                    height={160}
-                    alt="Floating book"
-                    className="rounded object-cover shadow-lg"
-                />
-            </div>
-            <div className="absolute top-[45%] left-[5%] z-10 h-32 w-24 -rotate-6 opacity-20">
-                <Image
-                    src="/placeholder.svg?height=128&width=96"
-                    width={96}
-                    height={128}
-                    alt="Floating book"
-                    className="rounded object-cover shadow-lg"
-                />
-            </div>
-            <div className="absolute right-[15%] bottom-[25%] z-10 h-36 w-28 rotate-3 opacity-20">
-                <Image
-                    src="/placeholder.svg?height=144&width=112"
-                    width={112}
-                    height={144}
-                    alt="Floating book"
-                    className="rounded object-cover shadow-lg"
-                />
-            </div> */}
-
             {/* Hero Section */}
-            <section className="relative z-20 flex flex-col items-center justify-center overflow-hidden px-4 py-16 sm:px-6 lg:px-8 lg:min-h-screen">
-
-    <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1A202C] to-[#2D3748] opacity-10"></div>
-    <div className="container mx-auto">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-            <div className="space-y-6 text-center lg:text-left pt-12 sm:pt-0">
-                <div className="inline-block transform rounded-full bg-[#F2C94C] px-3 py-1 text-sm font-medium text-white shadow-lg transition-transform duration-300 hover:scale-105">
-                    Educational Excellence
+            <section className="relative z-20 flex flex-col items-center justify-center overflow-hidden px-4 py-16 sm:px-6 lg:min-h-screen lg:px-8">
+                <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1A202C] to-[#2D3748] opacity-10"></div>
+                <div className="container mx-auto">
+                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+                        <div className="space-y-6 pt-12 text-center sm:pt-0 lg:text-left">
+                            <div className="inline-block transform rounded-full bg-[#F2C94C] px-3 py-1 text-sm font-medium text-white shadow-lg transition-transform duration-300 hover:scale-105">
+                                Educational Excellence
+                            </div>
+                            <h1 className="text-3xl leading-snug font-bold sm:text-4xl md:text-5xl lg:text-6xl">
+                                <span className="text-[#2D3748]">Shaping</span>{" "}
+                                <span className="text-[#EB5757]">Minds</span>{" "}
+                                <span className="text-[#F2C94C]">Through</span>{" "}
+                                <span className="text-[#2D3748]">Books</span>
+                            </h1>
+                            <p className="mx-auto max-w-md text-base text-gray-600 sm:max-w-lg sm:text-lg">
+                                GMAP Publication offers a comprehensive
+                                collection of educational books for students
+                                from Kindergarten to 12th grade.
+                            </p>
+                            <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+                                <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
+                                    Explore Collection
+                                </Button>
+                                <Button
+                                    variant="outline"
+                                    className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
+                                >
+                                    About Us
+                                </Button>
+                            </div>
+                        </div>
+                        <div className="relative hidden sm:block">
+                            {/* Show FlipBook only on larger screens */}
+                            <FlipBook />
+                        </div>
+                    </div>
                 </div>
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-snug font-bold">
-                    <span className="text-[#2D3748]">Shaping</span>{" "}
-                    <span className="text-[#EB5757]">Minds</span>{" "}
-                    <span className="text-[#F2C94C]">Through</span>{" "}
-                    <span className="text-[#2D3748]">Books</span>
-                </h1>
-                <p className="mx-auto max-w-md sm:max-w-lg text-base sm:text-lg text-gray-600">
-                    GMAP Publication offers a comprehensive collection of educational books for students from Kindergarten to 12th grade.
-                </p>
-                <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                    <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
-                        Explore Collection
-                    </Button>
-                    <Button
-                        variant="outline"
-                        className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
-                    >
-                        About Us
-                    </Button>
+                <div className="absolute right-0 bottom-5 left-0 flex justify-center">
+                    <a href="#about" className="animate-bounce">
+                        <ChevronRight className="h-8 w-8 rotate-90 transform text-[#F2C94C]" />
+                    </a>
                 </div>
-            </div>
-            <div className="relative hidden sm:block">
-                {/* Show FlipBook only on larger screens */}
-                <FlipBook />
-            </div>
-        </div>
-    </div>
-    <div className="absolute right-0 bottom-5 left-0 flex justify-center ">
-        <a href="#about" className="animate-bounce">
-            <ChevronRight className="h-8 w-8 rotate-90 transform text-[#F2C94C]" />
-        </a>
-    </div>
-</section>
-
+            </section>
 
             {/* About Section */}
             <section id="about" className="relative z-20 py-24">
@@ -203,37 +205,151 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="mt-10">
-                        {/* {[1, 2, 3, 4].map((book) => (
-                            <div key={book} className="group">
-                                <div className="relative mb-4 h-80 overflow-hidden rounded-lg shadow-xl transition-shadow duration-300 group-hover:shadow-2xl">
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+                        {books.map((book) => (
+                            <div key={book.id} className="group">
+                                <div
+                                    onClick={() => setSelectedBook(book.id)}
+                                    className="relative mb-4 h-80 overflow-hidden rounded-lg shadow-xl transition-shadow duration-300 group-hover:shadow-2xl"
+                                >
                                     <Image
-                                        src={`/images/${book}.png`}
-                                        alt={`Featured Book ${book}`}
+                                        src={
+                                            book.coverImage ||
+                                            "/placeholder.svg"
+                                        }
+                                        alt={book.title}
                                         fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        className="flex items-center justify-center bg-white"
                                     />
-                                    <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                        <div className="w-full p-4">
-                                            <Button className="w-full bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
-                                                View Details
-                                            </Button>
-                                        </div>
+                                    <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                                        <h4 className="text-xl font-bold text-white">
+                                            {book.title}
+                                        </h4>
+                                        <p className="mt-2 text-sm text-white/80">
+                                            Grade {book.grade}
+                                        </p>
+                                        <Button className="mt-4 bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
+                                            <BookOpen className="mr-2 h-4 w-4" />
+                                            View Details
+                                        </Button>
                                     </div>
                                 </div>
                                 <h3 className="mb-1 text-lg font-bold">
-                                    Science Explorer Grade {book + 5}
+                                    {book.title}
                                 </h3>
                                 <p className="text-sm text-gray-600">
-                                    Comprehensive science textbook with
+                                    Comprehensive {book.title} textbook with
                                     interactive exercises
                                 </p>
                             </div>
-                        ))} */}
-                         <BookShowcase />
+                        ))}
                     </div>
-{/* 
-                    <div className="mt-12 text-center">
+
+                    {selectedBook && (
+                        <div
+                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+                            onClick={() => setSelectedBook(null)}
+                        >
+                            <div
+                                className="max-h-[90vh] w-full max-w-3xl overflow-auto rounded-lg bg-white shadow-2xl"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <div className="p-6">
+                                    <div className="flex flex-col gap-8 md:flex-row">
+                                        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg shadow-xl md:w-1/3">
+                                            <Image
+                                                src={
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.coverImage || ""
+                                                }
+                                                alt={
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.title || ""
+                                                }
+                                                fill
+                                                className="flex items-center justify-center bg-white"
+                                            />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h3 className="text-2xl font-bold">
+                                                {
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.title
+                                                }
+                                            </h3>
+                                            <p className="mt-1 font-medium text-[#EB5757]">
+                                                Grade{" "}
+                                                {
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.grade
+                                                }
+                                            </p>
+                                            <div className="mt-4 space-y-4">
+                                                <p className="text-gray-600">
+                                                    {
+                                                        books.find(
+                                                            (b) =>
+                                                                b.id ===
+                                                                selectedBook,
+                                                        )?.description
+                                                    }
+                                                </p>
+                                                <div className="border-t pt-4">
+                                                    <h4 className="mb-2 font-bold">
+                                                        Key Features:
+                                                    </h4>
+                                                    <ul className="list-inside list-disc space-y-1 text-gray-600">
+                                                        <li>
+                                                            Comprehensive
+                                                            curriculum coverage
+                                                        </li>
+                                                        <li>
+                                                            Interactive
+                                                            exercises and
+                                                            activities
+                                                        </li>
+                                                        <li>
+                                                            Colorful
+                                                            illustrations and
+                                                            diagrams
+                                                        </li>
+                                                        <li>
+                                                            Practice questions
+                                                            and assessments
+                                                        </li>
+                                                        <li>
+                                                            Teacher resources
+                                                            and guides
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button
+                                        className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
+                                        onClick={() => setSelectedBook(null)}
+                                        aria-label="Close details"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    {/* <div className="mt-12 text-center">
                         <Button className="h-auto bg-[#2D3748] px-8 py-6 text-lg text-white shadow-lg hover:bg-[#1A202C]">
                             View All Books
                         </Button>
@@ -305,44 +421,35 @@ export default function Home() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-                        <div className="rounded-lg border border-white/20 bg-white/10 p-8 text-center shadow-lg backdrop-blur-sm">
-                            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-lg">
-                                <MapPin className="h-8 w-8 text-[#EB5757]" />
+                    <div className="flex justify-center px-4 py-12">
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                            {/* Card 1 */}
+                            <div className="rounded-xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-sm transition hover:scale-[1.02] hover:shadow-2xl sm:p-8">
+                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-md">
+                                    <MapPin className="h-8 w-8 text-[#EB5757]" />
+                                </div>
+                                <h3 className="mb-2 text-lg font-semibold text-white sm:text-xl">
+                                    Our Location
+                                </h3>
+                                <p className="text-sm text-gray-300 sm:text-base">
+                                    734, Kasba Peth, Pune Maharashtra, 411011
+                                </p>
                             </div>
-                            <h3 className="mb-4 text-xl font-bold text-white">
-                                Our Location
-                            </h3>
-                            <p className="text-gray-300">
-                            734, Kasba Peth, Pune Maharashtra, 411011
-                            </p>
-                        </div>
 
-                        <div className="rounded-lg border border-white/20 bg-white/10 p-8 text-center shadow-lg backdrop-blur-sm">
-                            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-lg">
-                                <Phone className="h-8 w-8 text-[#F2C94C]" />
+                            {/* Card 2 */}
+                            <div className="rounded-xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-sm transition hover:scale-[1.02] hover:shadow-2xl sm:p-8">
+                                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-md">
+                                    <Mail className="h-8 w-8 text-[#2D3748]" />
+                                </div>
+                                <h3 className="mb-2 text-lg font-semibold text-white sm:text-xl">
+                                    Email Us
+                                </h3>
+                                <p className="text-sm text-gray-300 sm:text-base">
+                                    gmappublication@gmail.com
+                                </p>
                             </div>
-                            <h3 className="mb-4 text-xl font-bold text-white">
-                                Call Us
-                            </h3>
-                            <p className="text-gray-300">
-                               +91 XXXXXXXX
-                            </p>
-                        </div>
-
-                        <div className="rounded-lg border border-white/20 bg-white/10 p-8 text-center shadow-lg backdrop-blur-sm">
-                            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-lg">
-                                <Mail className="h-8 w-8 text-[#2D3748]" />
-                            </div>
-                            <h3 className="mb-4 text-xl font-bold text-white">
-                                Email Us
-                            </h3>
-                            <p className="text-gray-300">
-                                gmappublication@gmail.com
-                            </p>
                         </div>
                     </div>
-
                     <div className="mx-auto mt-16 max-w-3xl rounded-lg bg-white p-8 shadow-xl">
                         <form>
                             <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -418,17 +525,17 @@ export default function Home() {
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
                         <div>
-                            <div className="mb-6 flex items-center ">
+                            <div className="mb-6 flex items-center">
                                 {/* <BookOpen className="mr-2 h-8 w-8 text-[#F2C94C]" />
                                 <span className="text-2xl font-bold">GMAP</span> */}
-                                                            <Image
-                                                                src="/images/gmap-logo.png"
-                                                                alt="MAP Publications"
-                                                                width={1000}
-                                                                height={400}
-                                                                priority
-                                                                className="w-1/2 h-20 object-contain"
-                                                            />
+                                <Image
+                                    src="/images/gmap-logo.png"
+                                    alt="MAP Publications"
+                                    width={1000}
+                                    height={400}
+                                    priority
+                                    className="h-20 w-1/2 object-contain"
+                                />
                             </div>
                             <p className="mb-6 text-gray-300">
                                 Providing quality educational resources for
@@ -592,19 +699,15 @@ export default function Home() {
                                 <li className="flex items-start">
                                     <MapPin className="mt-1 mr-3 h-5 w-5 flex-shrink-0 text-[#F2C94C]" />
                                     <span className="text-gray-300">
-                                        734, Kasba Peth, Pune Maharashtra, 411011
+                                        734, Kasba Peth, Pune Maharashtra,
+                                        411011
                                     </span>
                                 </li>
-                                <li className="flex items-center">
-                                    <Phone className="mr-3 h-5 w-5 flex-shrink-0 text-[#F2C94C]" />
-                                    <span className="text-gray-300">
-                                        +91 XXXXXXX
-                                    </span>
-                                </li>
+
                                 <li className="flex items-center">
                                     <Mail className="mr-3 h-5 w-5 flex-shrink-0 text-[#F2C94C]" />
                                     <span className="text-gray-300">
-                                    gmappublication@gmail.com
+                                        gmappublication@gmail.com
                                     </span>
                                 </li>
                             </ul>
@@ -620,7 +723,7 @@ export default function Home() {
                             <ul className="flex space-x-6">
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/privacy"
                                         className="text-sm text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
                                         Privacy Policy
@@ -628,18 +731,18 @@ export default function Home() {
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/refund"
                                         className="text-sm text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        Terms of Service
+                                        Return & Refund Policy
                                     </Link>
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/conditions"
                                         className="text-sm text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        Cookie Policy
+                                        Terms and condition
                                     </Link>
                                 </li>
                             </ul>
