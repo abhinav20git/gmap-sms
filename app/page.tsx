@@ -2,12 +2,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import {
+    AlignCenterHorizontal,
+    Aperture,
+    Book,
     BookOpen,
     ChevronRight,
     GraduationCap,
     Mail,
     MapPin,
     Phone,
+    Sparkle,
+    Sticker,
     Users,
 } from "lucide-react";
 
@@ -19,8 +24,8 @@ import GradeSelector from "@/components/grade-selector";
 import FlipBook from "@/components/flip-book";
 import Header from "@/components/header";
 import { useEffect, useState } from "react";
-import { motion, useAnimation } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
+import { motion, useAnimation } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 interface Book {
     id: number;
     title: string;
@@ -30,53 +35,47 @@ interface Book {
     price: string;
     category: string;
 }
-const cards = [
-  {
-    title: 'Comprehensive Curriculum',
-    description: 'Our books cover the entire curriculum from Kindergarten to Grade 12, aligned with national education standards.',
-    icon: BookOpen,
-    color: '#EB5757',
-  },
-  {
-    title: 'Expert Authors',
-    description: 'Our books are written by experienced educators and subject matter experts to ensure accuracy and relevance.',
-    icon: GraduationCap,
-    color: '#F2C94C',
-  },
-  {
-    title: 'Student-Centered Approach',
-    description: 'We design our books with students in mind, making learning engaging, accessible, and effective.',
-    icon: Users,
-    color: '#2D3748',
-  },
-];
+// const cards = [
+//   {
+//     title: 'Comprehensive Curriculum',
+//     description: 'Our books cover the entire curriculum from Kindergarten to Grade 12, aligned with national education standards.',
+//     icon: BookOpen,
+//     color: '#EB5757',
+//   },
+//   {
+//     title: 'Expert Authors',
+//     description: 'Our books are written by experienced educators and subject matter experts to ensure accuracy and relevance.',
+//     icon: GraduationCap,
+//     color: '#F2C94C',
+//   },
+//   {
+//     title: 'Student-Centered Approach',
+//     description: 'We design our books with students in mind, making learning engaging, accessible, and effective.',
+//     icon: Users,
+//     color: '#2D3748',
+//   },
+// ];
 const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
 };
 export default function Home() {
     const [books, setBooks] = useState<Book[]>([]);
     const [selectedBook, setSelectedBook] = useState<number | null>(null);
-    
-  // Add additional inView refs and controls
-const { ref: aboutRef, inView: aboutInView } = useInView({ triggerOnce: true, threshold: 0.2 });
-const aboutControls = useAnimation();
 
-const { ref: featuredRef, inView: featuredInView } = useInView({ triggerOnce: true, threshold: 0.2 });
-const featuredControls = useAnimation();
+    // Add additional inView refs and controls
+    const { ref: aboutRef, inView: aboutInView } = useInView({
+        triggerOnce: true,
+        threshold: 0.2,
+    });
+    const aboutControls = useAnimation();
 
-// Trigger animation when sections are in view
-useEffect(() => {
-  if (aboutInView) {
-    aboutControls.start('visible');
-  }
-}, [aboutInView, aboutControls]);
+    const { ref: featuredRef, inView: featuredInView } = useInView({
+        triggerOnce: true,
+        threshold: 0.2,
+    });
+    const featuredControls = useAnimation();
 
-useEffect(() => {
-  if (featuredInView) {
-    featuredControls.start('visible');
-  }
-}, [featuredInView, featuredControls]);
     useEffect(() => {
         const fetchBooks = async () => {
             try {
@@ -94,8 +93,19 @@ useEffect(() => {
 
         fetchBooks();
     }, []);
+    // Trigger animation when sections are in view
+    useEffect(() => {
+        if (aboutInView) {
+            aboutControls.start("visible");
+        }
+    }, [aboutInView, aboutControls]);
 
-   
+    useEffect(() => {
+        if (featuredInView) {
+            featuredControls.start("visible");
+        }
+    }, [featuredInView, featuredControls]);
+
     return (
         <div className="relative overflow-hidden bg-white">
             <Header />
@@ -106,258 +116,386 @@ useEffect(() => {
 
             {/* Hero Section */}
             <section className="relative z-20 flex flex-col items-center justify-center overflow-hidden px-4 py-16 sm:px-6 lg:min-h-screen lg:px-8">
-  <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1A202C] to-[#2D3748] opacity-10"></div>
-  <div className="container mx-auto">
-    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-      {/* Left Content */}
-      <div className="pt-12 sm:pt-0">
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-6">
-          <div className="inline-block transform rounded-full bg-[#F2C94C] px-3 py-1 text-sm font-medium text-white shadow-lg transition-transform duration-300 hover:scale-105">
-            Educational Excellence
-          </div>
-          <h1 className="text-3xl font-bold leading-snug sm:text-4xl md:text-5xl lg:text-6xl">
-            <span className="text-[#2D3748]">Shaping</span>{" "}
-            <span className="text-[#EB5757]">Minds</span>{" "}
-            <span className="text-[#F2C94C]">Through</span>{" "}
-            <span className="text-[#2D3748]">Books</span>
-          </h1>
-          <p className="max-w-md text-base text-gray-600 sm:max-w-lg sm:text-lg">
-            GMAP Publication offers a comprehensive collection of educational books for students from Kindergarten to 12th grade.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center lg:items-start gap-4">
-            <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
-              Explore Collection
-            </Button>
-            <Button
-              variant="outline"
-              className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
-            >
-              About Us
-            </Button>
-          </div>
-        </div>
-      </div>
+                <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#1A202C] to-[#2D3748] opacity-10"></div>
+                <div className="container mx-auto">
+                    <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+                        {/* Left Content */}
+                        <div className="pt-12 sm:pt-0">
+                            <div className="flex flex-col items-center space-y-6 text-center lg:items-start lg:text-left">
+                                <div className="inline-block transform rounded-full bg-[#F2C94C] px-3 py-1 text-sm font-medium text-white shadow-lg transition-transform duration-300 hover:scale-105">
+                                    Educational Excellence
+                                </div>
+                                <h1 className="text-3xl leading-snug font-bold sm:text-4xl md:text-5xl lg:text-6xl">
+                                    <span className="text-[#2D3748]">
+                                        Shaping
+                                    </span>{" "}
+                                    <span className="text-[#EB5757]">
+                                        Minds
+                                    </span>{" "}
+                                    <span className="text-[#F2C94C]">
+                                        Through
+                                    </span>{" "}
+                                    <span className="text-[#2D3748]">
+                                        Books
+                                    </span>
+                                </h1>
+                                <p className="max-w-md text-base text-gray-600 sm:max-w-lg sm:text-lg">
+                                    GMAP Publication offers a comprehensive
+                                    collection of educational books for students
+                                    from Kindergarten to 12th grade.
+                                </p>
+                                <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
+                                    <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
+                                        Explore Collection
+                                    </Button>
+                                    <Button
+                                        variant="outline"
+                                        className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
+                                    >
+                                        About Us
+                                    </Button>
+                                </div>
+                            </div>
+                        </div>
 
-      {/* Right Content - FlipBook */}
-      <div className="relative hidden sm:block">
-        <FlipBook />
-      </div>
-    </div>
-  </div>
+                        {/* Right Content - FlipBook */}
+                        <div className="relative hidden sm:block">
+                            <FlipBook />
+                        </div>
+                    </div>
+                </div>
 
-  {/* Chevron */}
-  <div className="absolute right-0 bottom-5 left-0 flex justify-center">
-    <a href="#about" className="animate-bounce">
-      <ChevronRight className="h-8 w-8 rotate-90 transform text-[#F2C94C]" />
-    </a>
-  </div>
-</section>
+                {/* Chevron */}
+                <div className="absolute right-0 bottom-5 left-0 flex justify-center">
+                    <a href="#about" className="animate-bounce">
+                        <ChevronRight className="h-8 w-8 rotate-90 transform text-[#F2C94C]" />
+                    </a>
+                </div>
+            </section>
 
             {/* About Section */}
-             <section id="about" className="relative z-20 py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={aboutRef}>
-        <motion.div
-          className="mx-auto mb-16 max-w-3xl text-center"
-          variants={fadeInUp}
-          initial="hidden"
-          animate={aboutControls}
-        >
-          <h2 className="mb-6 text-4xl font-bold">
-            <span className="text-[#EB5757]">About</span> GMAP Publication
-          </h2>
-          <div className="mx-auto mb-6 h-1 w-24 bg-[#F2C94C]"></div>
-          <p className="text-lg text-gray-600">
-            For over two decades, GMAP Publication has been at the forefront of educational publishing, creating
-            high-quality learning materials that inspire students and support teachers.
-          </p>
-        </motion.div>
+            <section id="about" className="relative z-20 py-24">
+                <div
+                    className="container mx-auto px-4 sm:px-6 lg:px-8"
+                    ref={aboutRef}
+                >
+                    <motion.div
+                        className="mx-auto mb-16 max-w-3xl text-center"
+                        variants={fadeInUp}
+                        initial="hidden"
+                        animate={aboutControls}
+                    >
+                        <h2 className="mb-6 text-4xl font-bold">
+                            <span className="text-[#EB5757]">About</span> GMAP
+                            Publication
+                        </h2>
+                        <div className="mx-auto mb-6 h-1 w-24 bg-[#F2C94C]"></div>
+                        <p className="text-lg text-gray-600">
+                            For over two decades, GMAP Publication has been at
+                            the forefront of educational publishing, creating
+                            high-quality learning materials that inspire
+                            students and support teachers.
+                        </p>
+                    </motion.div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {[...cards].map((card, index) => (
-            <motion.div
-              key={index}
-              className={`rounded-lg border-t-4 bg-white p-8 shadow-lg transition-transform duration-300 hover:-translate-y-2`}
-              style={{ borderTopColor: card.color }}
-              variants={fadeInUp}
-              initial="hidden"
-              animate={aboutControls}
-              transition={{ delay: 0.1 * index }}
-            >
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1]">
-                <card.icon className={`h-8 w-8`} style={{ color: card.color }} />
-              </div>
-              <h3 className="mb-4 text-xl font-bold">{card.title}</h3>
-              <p className="text-gray-600">{card.description}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+                        {[
+                            {
+                                title: "Divergent Thinking",
+                                description:
+                                    "Divergent Thinking is the process of generating multiple, unique solutions for a problem. Different valuable ideas are explored before coming up with the one that best solves the problem.",
+                                color: "#EB5757",
+                                icon: Sparkle,
+                            },
+                            {
+                                title: "Experiential Learning",
+                                description:
+                                    "Experiential learning is the process of learning through experience and is more specifically defined as “learning through reflection on doing.”",
+                                color: "#F2C94C",
+                                icon: Book,
+                            },
+                            {
+                                title: "Social and Emotional Learning",
+                                description:
+                                    "Social and Emotional Learning is the process through which we acquire and apply the knowledge, skills, and attitudes to understand emotions, achieve goals, feel and show empathy for others, establish and maintain positive relationships, and make responsible decisions.",
+                                color: "#2D9CDB",
+                                icon: Sticker,
+                            },
+                            {
+                                title: "Metacognitive Awareness",
+                                description:
+                                    "To solve and evaluate tasks cognitively means it is essential to think about one’s own thinking — a process known as metacognition. Developing this awareness helps learners take charge of their own learning.",
+                                color: "#27AE60",
+                                icon: Aperture,
+                            },
+                            {
+                                title: "Piagetian Alignment",
+                                description:
+                                    "Piagetian Alignment is aligning of the curriculum in the development stages of the child.",
+                                color: "#F2994A",
+                                icon: AlignCenterHorizontal,
+                            },
+                            {
+                                title: "Cooperative Learning",
+                                description:
+                                    "Cooperative learning is the instruction use of small groups so students work together to maximize their own and each other’s learning.",
+                                color: "#9B51E0",
+                                icon: Users,
+                            },
+                        ].map((card, index) => (
+                            <motion.div
+                                key={index}
+                                className={`rounded-lg border-t-4 bg-white p-8 shadow-lg transition-transform duration-300 hover:-translate-y-2`}
+                                style={{ borderTopColor: card.color }}
+                                variants={fadeInUp}
+                                initial="hidden"
+                                animate={aboutControls}
+                                transition={{ delay: 0.1 * index }}
+                            >
+                                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1]">
+                                    <card.icon
+                                        className="h-8 w-8"
+                                        style={{ color: card.color }}
+                                    />
+                                </div>
+                                <h3 className="mb-4 text-xl font-bold">
+                                    {card.title}
+                                </h3>
+                                <p className="text-gray-600">
+                                    {card.description}
+                                </p>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-        {/* Featured Books Section */}
-       
+            {/* Featured Books Section */}
 
             <section className="relative z-20 bg-gradient-to-b from-white to-gray-100 py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8" ref={featuredRef}>
-        {/* Animated Heading and Description */}
-        <motion.div
-          className="mx-auto mb-16 max-w-3xl text-center"
-          variants={fadeInUp}
-          initial="hidden"
-          animate={featuredControls}
-        >
-          <h2 className="mb-6 text-4xl font-bold">
-            <span className="text-[#EB5757]">Featured</span> Series
-          </h2>
-          <div className="mx-auto mb-6 h-1 w-24 bg-[#F2C94C]"></div>
-          <p className="text-lg text-gray-600">
-            Our most popular and highly recommended educational resources.
-          </p>
-        </motion.div>
+                <div
+                    className="container mx-auto px-4 sm:px-6 lg:px-8"
+                    ref={featuredRef}
+                >
+                    {/* Animated Heading and Description */}
+                    <motion.div
+                        className="mx-auto mb-16 max-w-3xl text-center"
+                        variants={fadeInUp}
+                        initial="hidden"
+                        animate={featuredControls}
+                    >
+                        <h2 className="mb-6 text-4xl font-bold">
+                            <span className="text-[#EB5757]">Featured</span>{" "}
+                            Series
+                        </h2>
+                        <div className="mx-auto mb-6 h-1 w-24 bg-[#F2C94C]"></div>
+                        <p className="text-lg text-gray-600">
+                            Our most popular and highly recommended educational
+                            resources.
+                        </p>
+                    </motion.div>
 
-        {/* Animated Book Cards */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {books.map((book, index) => (
-            <motion.div
-              key={book.id}
-              className="group"
-              variants={fadeInUp}
-              initial="hidden"
-              animate={aboutControls}
-              transition={{ delay: 0.1 * index }} // Staggered animation for each card
-            >
-              <div
-                onClick={() => setSelectedBook(book.id)}
-                className="relative mb-4 h-80 overflow-hidden rounded-lg shadow-xl transition-shadow duration-300 group-hover:shadow-2xl"
-              >
-                <Image
-                  src={book.coverImage || '/placeholder.svg'}
-                  alt={book.title}
-                  fill
-                  className="flex items-center justify-center bg-white"
-                />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <h4 className="text-xl font-bold text-white">{book.title}</h4>
-                  <p className="mt-2 text-sm text-white/80">Grade {book.grade}</p>
-                  <Button className="mt-4 bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
-                    <BookOpen className="mr-2 h-4 w-4" />
-                    View Details
-                  </Button>
-                </div>
-              </div>
-              <h3 className="mb-1 text-lg font-bold">{book.title}</h3>
-              <p className="text-sm text-gray-600">
-                Comprehensive {book.title} textbook with interactive exercises
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Modal for Book Details */}
-        {selectedBook && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-            onClick={() => setSelectedBook(null)}
-          >
-            <div
-              className="max-h-[90vh] w-full max-w-3xl overflow-auto rounded-lg bg-white shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="p-6">
-                <div className="flex flex-col gap-8 md:flex-row">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg shadow-xl md:w-1/3">
-                    <Image
-                      src={books.find((b) => b.id === selectedBook)?.coverImage || ''}
-                      alt={books.find((b) => b.id === selectedBook)?.title || ''}
-                      fill
-                      className="flex items-center justify-center bg-white"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold">
-                      {books.find((b) => b.id === selectedBook)?.title}
-                    </h3>
-                    <p className="mt-1 font-medium text-[#EB5757]">
-                      Grade {books.find((b) => b.id === selectedBook)?.grade}
-                    </p>
-                    <div className="mt-4 space-y-4">
-                      <p className="text-gray-600">
-                        {books.find((b) => b.id === selectedBook)?.description}
-                      </p>
-                      <div className="border-t pt-4">
-                        <h4 className="mb-2 font-bold">Key Features:</h4>
-                        <ul className="list-inside list-disc space-y-1 text-gray-600">
-                          <li>Comprehensive curriculum coverage</li>
-                          <li>Interactive exercises and activities</li>
-                          <li>Colorful illustrations and diagrams</li>
-                          <li>Practice questions and assessments</li>
-                          <li>Teacher resources and guides</li>
-                        </ul>
-                      </div>
+                    {/* Animated Book Cards */}
+                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+                        {books.map((book, index) => (
+                            <motion.div
+                                key={book.id}
+                                className="group"
+                                variants={fadeInUp}
+                                initial="hidden"
+                                animate="visible"
+                            >
+                                <div
+                                    onClick={() => setSelectedBook(book.id)}
+                                    className="relative mb-4 h-55 overflow-hidden rounded-lg shadow-xl transition-shadow duration-300 group-hover:shadow-2xl"
+                                >
+                                    <Image
+                                        src={
+                                            book.coverImage ||
+                                            "/placeholder.svg"
+                                        }
+                                        alt={book.title}
+                                        fill
+                                        className="flex h-full items-center justify-center bg-white object-contain"
+                                    />
+                                    <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                                        <h4 className="text-xl font-bold text-white">
+                                            {book.title}
+                                        </h4>
+                                        <p className="mt-2 text-sm text-white/80">
+                                            Grade {book.grade}
+                                        </p>
+                                        <Button className="mt-4 bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
+                                            <BookOpen className="mr-2 h-4 w-4" />
+                                            View Details
+                                        </Button>
+                                    </div>
+                                </div>
+                                <h3 className="mb-1 text-lg font-bold">
+                                    {book.title}
+                                </h3>
+                                <p className="text-sm text-gray-600">
+                                    Comprehensive {book.title} textbook with
+                                    interactive exercises
+                                </p>
+                            </motion.div>
+                        ))}
                     </div>
-                  </div>
-                </div>
-                <button
-                  className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
-                  onClick={() => setSelectedBook(null)}
-                  aria-label="Close details"
-                >
-                  ×
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
 
-             <motion.section
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            viewport={{ once: true, amount: 0.3 }}
-            className="relative z-20 bg-[#1A202C] py-24"
-        >
-            <motion.div
-                initial="hidden"
-                whileInView="visible"
+                    {/* Modal for Book Details */}
+                    {selectedBook && (
+                        <div
+                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+                            onClick={() => setSelectedBook(null)}
+                        >
+                            <div
+                                className="max-h-[90vh] w-full max-w-3xl overflow-auto rounded-lg bg-white shadow-2xl"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <div className="p-6">
+                                    <div className="flex flex-col gap-8 md:flex-row">
+                                        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg shadow-xl md:w-1/3">
+                                            <Image
+                                                src={
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.coverImage || ""
+                                                }
+                                                alt={
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.title || ""
+                                                }
+                                                fill
+                                                className="flex items-center justify-center bg-white"
+                                            />
+                                        </div>
+                                        <div className="flex-1">
+                                            <h3 className="text-2xl font-bold">
+                                                {
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.title
+                                                }
+                                            </h3>
+                                            <p className="mt-1 font-medium text-[#EB5757]">
+                                                Grade{" "}
+                                                {
+                                                    books.find(
+                                                        (b) =>
+                                                            b.id ===
+                                                            selectedBook,
+                                                    )?.grade
+                                                }
+                                            </p>
+                                            <div className="mt-4 space-y-4">
+                                                <p className="text-gray-600">
+                                                    {
+                                                        books.find(
+                                                            (b) =>
+                                                                b.id ===
+                                                                selectedBook,
+                                                        )?.description
+                                                    }
+                                                </p>
+                                                <div className="border-t pt-4">
+                                                    <h4 className="mb-2 font-bold">
+                                                        Key Features:
+                                                    </h4>
+                                                    <ul className="list-inside list-disc space-y-1 text-gray-600">
+                                                        <li>
+                                                            Comprehensive
+                                                            curriculum coverage
+                                                        </li>
+                                                        <li>
+                                                            Interactive
+                                                            exercises and
+                                                            activities
+                                                        </li>
+                                                        <li>
+                                                            Colorful
+                                                            illustrations and
+                                                            diagrams
+                                                        </li>
+                                                        <li>
+                                                            Practice questions
+                                                            and assessments
+                                                        </li>
+                                                        <li>
+                                                            Teacher resources
+                                                            and guides
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button
+                                        className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200"
+                                        onClick={() => setSelectedBook(null)}
+                                        aria-label="Close details"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </section>
+
+            <motion.section
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ staggerChildren: 0.2 }}
-                className="container mx-auto px-4 sm:px-6 lg:px-16"
+                className="relative z-20 bg-[#1A202C] py-24"
             >
                 <motion.div
-                    variants={{
-                        hidden: { opacity: 0, y: 40 },
-                        visible: { opacity: 1, y: 0 },
-                    }}
-                    transition={{ duration: 0.6 }}
-                    className="mx-auto mb-16 max-w-3xl text-center"
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ staggerChildren: 0.2 }}
+                    className="container mx-auto px-4 sm:px-6 lg:px-16"
                 >
-                    <h2 className="mb-6 text-4xl font-bold text-white">
-                        Our <span className="text-[#F2C94C]">Book</span>{" "}
-                        Collection
-                    </h2>
-                    <div className="mx-auto mb-6 h-1 w-24 bg-[#EB5757]"></div>
-                    <p className="text-lg text-gray-300">
-                        Explore our extensive collection of educational
-                        books designed to make learning enjoyable and
-                        effective.
-                    </p>
-                </motion.div>
+                    <motion.div
+                        variants={{
+                            hidden: { opacity: 0, y: 40 },
+                            visible: { opacity: 1, y: 0 },
+                        }}
+                        transition={{ duration: 0.6 }}
+                        className="mx-auto mb-16 max-w-3xl text-center"
+                    >
+                        <h2 className="mb-6 text-4xl font-bold text-white">
+                            Our <span className="text-[#F2C94C]">Book</span>{" "}
+                            Collection
+                        </h2>
+                        <div className="mx-auto mb-6 h-1 w-24 bg-[#EB5757]"></div>
+                        <p className="text-lg text-gray-300">
+                            Explore our extensive collection of educational
+                            books designed to make learning enjoyable and
+                            effective.
+                        </p>
+                    </motion.div>
 
-                <motion.div
-                    variants={{
-                        hidden: { opacity: 0, y: 30 },
-                        visible: { opacity: 1, y: 0 },
-                    }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                >
-                    <GradeSelector />
+                    <motion.div
+                        variants={{
+                            hidden: { opacity: 0, y: 30 },
+                            visible: { opacity: 1, y: 0 },
+                        }}
+                        transition={{ duration: 0.6, delay: 0.3 }}
+                    >
+                        <GradeSelector />
+                    </motion.div>
                 </motion.div>
-            </motion.div>
-        </motion.section>
+            </motion.section>
 
-            
             <section className="relative z-20 bg-[#3D2C29] py-24">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="mx-auto mb-16 max-w-3xl text-center">
@@ -395,7 +533,7 @@ useEffect(() => {
                             </div>
                             <div className="relative h-full min-h-[300px] lg:min-h-0">
                                 <Image
-                                    src="/images/p3.jpg"
+                                    src="/images/newsletter.png"
                                     alt="Students reading GMAP books"
                                     fill
                                     className="object-cover"
@@ -409,7 +547,13 @@ useEffect(() => {
             {/* Contact Section */}
             <section className="relative z-20 bg-gradient-to-br from-[#1A202C] to-[#2D3748] py-24">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mx-auto mb-16 max-w-3xl text-center">
+                    <motion.div
+                        className="mx-auto mb-16 max-w-3xl text-center"
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true }}
+                    >
                         <h2 className="mb-6 text-4xl font-bold text-white">
                             Get In <span className="text-[#EB5757]">Touch</span>
                         </h2>
@@ -418,12 +562,25 @@ useEffect(() => {
                             Have questions about our books or want to place an
                             order? Contact us today.
                         </p>
-                    </div>
+                    </motion.div>
 
-                    <div className="flex justify-center px-4 py-12">
+                    <motion.div
+                        className="flex justify-center px-4 py-12"
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2, duration: 0.6 }}
+                        viewport={{ once: true }}
+                    >
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                             {/* Card 1 */}
-                            <div className="rounded-xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-sm transition hover:scale-[1.02] hover:shadow-2xl sm:p-8">
+                            <motion.div
+                                className="rounded-xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-sm transition hover:scale-[1.02] hover:shadow-2xl sm:p-8"
+                                whileHover={{ scale: 1.05 }}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5 }}
+                                viewport={{ once: true }}
+                            >
                                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-md">
                                     <MapPin className="h-8 w-8 text-[#EB5757]" />
                                 </div>
@@ -433,10 +590,17 @@ useEffect(() => {
                                 <p className="text-sm text-gray-300 sm:text-base">
                                     734, Kasba Peth, Pune Maharashtra, 411011
                                 </p>
-                            </div>
+                            </motion.div>
 
                             {/* Card 2 */}
-                            <div className="rounded-xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-sm transition hover:scale-[1.02] hover:shadow-2xl sm:p-8">
+                            <motion.div
+                                className="rounded-xl border border-white/20 bg-white/10 p-6 text-center shadow-xl backdrop-blur-sm transition hover:scale-[1.02] hover:shadow-2xl sm:p-8"
+                                whileHover={{ scale: 1.05 }}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.1, duration: 0.5 }}
+                                viewport={{ once: true }}
+                            >
                                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1] shadow-md">
                                     <Mail className="h-8 w-8 text-[#2D3748]" />
                                 </div>
@@ -446,10 +610,17 @@ useEffect(() => {
                                 <p className="text-sm text-gray-300 sm:text-base">
                                     gmappublication@gmail.com
                                 </p>
-                            </div>
+                            </motion.div>
                         </div>
-                    </div>
-                    <div className="mx-auto mt-16 max-w-3xl rounded-lg bg-white p-8 shadow-xl">
+                    </motion.div>
+
+                    <motion.div
+                        className="mx-auto mt-16 max-w-3xl rounded-lg bg-white p-8 shadow-xl"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7 }}
+                        viewport={{ once: true }}
+                    >
                         <form>
                             <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                                 <div>
@@ -515,7 +686,7 @@ useEffect(() => {
                                 </Button>
                             </div>
                         </form>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -625,20 +796,20 @@ useEffect(() => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/contact"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
                                         Contact
                                     </Link>
                                 </li>
-                                <li>
+                                {/* <li>
                                     <Link
                                         href="#"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
                                         FAQ
                                     </Link>
-                                </li>
+                                </li> */}
                             </ul>
                         </div>
 
@@ -649,42 +820,51 @@ useEffect(() => {
                             <ul className="space-y-3">
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/art-craft"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        Kindergarten
+                                        Art Smart Art & Craft
                                     </Link>
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="computer"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        Primary School
+                                        Genzee Computer
                                     </Link>
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="marathi"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        Middle School
+                                        Kasturi Marathi
                                     </Link>
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/kids"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        High School
+                                        Ananda Kids
                                     </Link>
                                 </li>
                                 <li>
                                     <Link
-                                        href="#"
+                                        href="/inegrated"
                                         className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
                                     >
-                                        Teacher Resources
+                                        Ananda Integrated
+                                    </Link>
+                                </li>
+
+                                <li>
+                                    <Link
+                                        href="/jigyasa"
+                                        className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
+                                    >
+                                        Jigyasa
                                     </Link>
                                 </li>
                             </ul>
