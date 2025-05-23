@@ -23,9 +23,8 @@ const itemVariants = {
 };
 
 export default function RefundPolicy() {
-  // Replace with your actual email and address
-  const contactEmail = 'support@yourcompany.com';
-  const returnAddress = '123 Your Street, City, State, ZIP, Country';
+  const contactEmail = 'gmappublication.com';
+  const returnAddress = '734, Kasba Peth, Pune Maharashtra,411011,India';
 
   return (
     <div className="min-h-screen bg-gray-50 mt-8">

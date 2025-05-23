@@ -23,7 +23,7 @@ import NewsletterSignup from "@/components/newsletter-signup";
 import GradeSelector from "@/components/grade-selector";
 import FlipBook from "@/components/flip-book";
 import Header from "@/components/header";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 interface Book {
@@ -62,13 +62,20 @@ const fadeInUp = {
 export default function Home() {
     const [books, setBooks] = useState<Book[]>([]);
     const [selectedBook, setSelectedBook] = useState<number | null>(null);
-
-    // Add additional inView refs and controls
-    const { ref: aboutRef, inView: aboutInView } = useInView({
-        triggerOnce: true,
-        threshold: 0.2,
-    });
     const aboutControls = useAnimation();
+    const aboutRawRef = useRef<HTMLDivElement | null>(null);
+    const collectionRef = useRef<HTMLDivElement | null>(null);
+
+    
+const { ref: aboutInViewRef, inView: aboutInView } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+});
+
+const setAboutRefs = (node: HTMLDivElement) => {
+    aboutRawRef.current = node;
+    aboutInViewRef(node);
+};
 
     const { ref: featuredRef, inView: featuredInView } = useInView({
         triggerOnce: true,
@@ -145,15 +152,20 @@ export default function Home() {
                                     from Kindergarten to 12th grade.
                                 </p>
                                 <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
-                                    <Button className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]">
+                                    <Button onClick={() => {
+        collectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    }} className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545] -skew-x-12">
                                         Explore Collection
                                     </Button>
-                                    <Button
-                                        variant="outline"
-                                        className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
-                                    >
-                                        About Us
-                                    </Button>
+                                   <Button
+    variant="outline"
+    className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white -skew-x-12"
+    onClick={() => {
+        aboutRawRef.current?.scrollIntoView({ behavior: "smooth" });
+    }}
+>
+    About Us
+</Button>
                                 </div>
                             </div>
                         </div>
@@ -174,10 +186,10 @@ export default function Home() {
             </section>
 
             {/* About Section */}
-            <section id="about" className="relative z-20 py-24">
+            <section id="about" className="relative z-20 py-24" ref={setAboutRefs}>
                 <div
                     className="container mx-auto px-4 sm:px-6 lg:px-8"
-                    ref={aboutRef}
+                
                 >
                     <motion.div
                         className="mx-auto mb-16 max-w-3xl text-center"
@@ -450,7 +462,7 @@ export default function Home() {
                 </div>
             </section>
 
-            <motion.section
+            <section ref={collectionRef}><motion.section
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -494,7 +506,7 @@ export default function Home() {
                         <GradeSelector />
                     </motion.div>
                 </motion.div>
-            </motion.section>
+            </motion.section></section>
 
             <section className="relative z-20 bg-[#3D2C29] py-24">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -802,14 +814,7 @@ export default function Home() {
                                         Contact
                                     </Link>
                                 </li>
-                                {/* <li>
-                                    <Link
-                                        href="#"
-                                        className="text-gray-300 transition-colors duration-300 hover:text-[#F2C94C]"
-                                    >
-                                        FAQ
-                                    </Link>
-                                </li> */}
+                               
                             </ul>
                         </div>
 

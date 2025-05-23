@@ -155,10 +155,10 @@ function SectionContent({
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, amount: 0.3 }}
-            className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-12`}
+            className={`flex flex-col ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"} items-center gap-12 justify-center`}
         >
             {/* Section indicator */}
-            <div className="relative w-full lg:w-2/5">
+           <div className="relative w-[450px] h-[450px]">
                 <motion.div
                     initial={{
                         opacity: 0,
@@ -168,7 +168,7 @@ function SectionContent({
                     whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                     transition={{ duration: 0.6, delay: 0.2 }}
                     viewport={{ once: true }}
-                    className={`aspect-square w-full overflow-hidden rounded-2xl border-8 shadow-2xl border-${section.color}`}
+                    className={`aspect-square w-[450px] h-[450px] overflow-hidden rounded-2xl border-8 shadow-2xl border-${section.color}`}
                 >
                     <div
                         className={`h-full w-full bg-${section.color} flex items-center justify-center p-12`}
@@ -203,7 +203,8 @@ function SectionContent({
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.6 }}
                     viewport={{ once: true }}
-                    className="absolute -right-10 -bottom-10 z-10 flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-xl"
+                    className={`absolute ${isEven ? "-right-10" :"-left-10" } -bottom-10 z-10 flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-xl`}
+
                 >
                     <div
                         className={`h-16 w-16 rounded-full bg-${section.color} flex items-center justify-center`}
