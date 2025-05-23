@@ -64,9 +64,9 @@ export default function BooksCategoryPage() {
                 <div className="space-y-6 rounded-xl p-6 shadow-lg">
                     {category === "art-craft" && (
                         <div className="flex flex-col items-start gap-8 md:flex-row">
-                            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl border-4 border-red-500 shadow-md md:w-1/3">
+                            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden    md:w-1/3">
                                 <Image
-                                    src="/images/p1.jpg"
+                                    src="/images/p1.png"
                                     alt="Anjali Kamat"
                                     fill
                                     className="object-cover"
@@ -112,10 +112,10 @@ export default function BooksCategoryPage() {
                     )}
                     {category === "computer" && (
                         <div className="flex flex-col items-start gap-8 md:flex-row">
-                            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl border-4 border-red-500 shadow-md md:w-1/3">
+                            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden  md:w-1/3">
                                 <Image
-                                    src="/images/p1.jpg"
-                                    alt="Anjali Kamat"
+                                    src="/images/p2.png"
+                                    alt="Paresha"
                                     fill
                                     className="object-cover"
                                 />
@@ -191,9 +191,9 @@ export default function BooksCategoryPage() {
                     {category === "marathi" && (
                         <>
                             <div className="mb-12 flex flex-col items-start gap-8 md:flex-row">
-                                <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl border-4 border-red-500 shadow-md md:w-1/3">
+                                <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl  shadow-md md:w-1/3">
                                     <Image
-                                        src="/images/p1.jpg"
+                                        src="/images/p3.jpeg"
                                         alt="दीपिका मोरे"
                                         fill
                                         className="object-cover"
@@ -228,9 +228,9 @@ export default function BooksCategoryPage() {
                                 </div>
                             </div>
                             <div className="mb-12 flex flex-col items-start gap-8 md:flex-row-reverse">
-                                <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl border-4 border-red-500 shadow-md md:w-1/3">
+                                <div className="relative aspect-square w-full max-w-[300px] overflow-hidden  md:w-1/3">
                                     <Image
-                                        src="/images/p2.jpg"
+                                        src="/images/p4.png"
                                         alt="डॉ. गौरी कदम"
                                         fill
                                         className="object-cover"
@@ -270,9 +270,9 @@ export default function BooksCategoryPage() {
                                 </div>
                             </div>
                             <div className="mb-12 flex flex-col items-start gap-8 md:flex-row">
-                                <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl border-4 border-red-500 shadow-md md:w-1/3">
+                                <div className="relative aspect-square w-full max-w-[300px] overflow-hidden md:w-1/3">
                                     <Image
-                                        src="/images/p3.jpg"
+                                        src="/images/p5.jpeg"
                                         alt="मोनाली शिरडे"
                                         fill
                                         className="object-cover"
@@ -309,9 +309,9 @@ export default function BooksCategoryPage() {
                         category === "kids" ||
                         category === "jigyasa") && (
                         <div className="flex flex-col items-start gap-8 md:flex-row">
-                            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden rounded-xl border-4 border-red-500 shadow-md md:w-1/3">
+                            <div className="relative aspect-square w-full max-w-[300px] overflow-hidden md:w-1/3">
                                 <Image
-                                    src="/images/p1.jpg"
+                                    src="/images/p6.png"
                                     alt="Mrs Jayshree Venkatraman"
                                     fill
                                     className="object-cover"

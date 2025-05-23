@@ -66,16 +66,15 @@ export default function Home() {
     const aboutRawRef = useRef<HTMLDivElement | null>(null);
     const collectionRef = useRef<HTMLDivElement | null>(null);
 
-    
-const { ref: aboutInViewRef, inView: aboutInView } = useInView({
-    triggerOnce: true,
-    threshold: 0.2,
-});
+    const { ref: aboutInViewRef, inView: aboutInView } = useInView({
+        triggerOnce: true,
+        threshold: 0.2,
+    });
 
-const setAboutRefs = (node: HTMLDivElement) => {
-    aboutRawRef.current = node;
-    aboutInViewRef(node);
-};
+    const setAboutRefs = (node: HTMLDivElement) => {
+        aboutRawRef.current = node;
+        aboutInViewRef(node);
+    };
 
     const { ref: featuredRef, inView: featuredInView } = useInView({
         triggerOnce: true,
@@ -152,20 +151,27 @@ const setAboutRefs = (node: HTMLDivElement) => {
                                     from Kindergarten to 12th grade.
                                 </p>
                                 <div className="flex flex-col items-center gap-4 sm:flex-row lg:items-start">
-                                    <Button onClick={() => {
-        collectionRef.current?.scrollIntoView({ behavior: "smooth" });
-    }} className="bg-[#EB5757] text-white shadow-md hover:bg-[#D64545] -skew-x-12">
+                                    <Button
+                                        onClick={() => {
+                                            collectionRef.current?.scrollIntoView(
+                                                { behavior: "smooth" },
+                                            );
+                                        }}
+                                        className="-skew-x-12 bg-[#EB5757] text-white shadow-md hover:bg-[#D64545]"
+                                    >
                                         Explore Collection
                                     </Button>
-                                   <Button
-    variant="outline"
-    className="border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white -skew-x-12"
-    onClick={() => {
-        aboutRawRef.current?.scrollIntoView({ behavior: "smooth" });
-    }}
->
-    About Us
-</Button>
+                                    <Button
+                                        variant="outline"
+                                        className="-skew-x-12 border-[#F2C94C] text-[#F2C94C] shadow-md hover:bg-[#F2C94C] hover:text-white"
+                                        onClick={() => {
+                                            aboutRawRef.current?.scrollIntoView(
+                                                { behavior: "smooth" },
+                                            );
+                                        }}
+                                    >
+                                        About Us
+                                    </Button>
                                 </div>
                             </div>
                         </div>
@@ -186,11 +192,12 @@ const setAboutRefs = (node: HTMLDivElement) => {
             </section>
 
             {/* About Section */}
-            <section id="about" className="relative z-20 py-24" ref={setAboutRefs}>
-                <div
-                    className="container mx-auto px-4 sm:px-6 lg:px-8"
-                
-                >
+            <section
+                id="about"
+                className="relative z-20 py-24"
+                ref={setAboutRefs}
+            >
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
                         className="mx-auto mb-16 max-w-3xl text-center"
                         variants={fadeInUp}
@@ -462,51 +469,53 @@ const setAboutRefs = (node: HTMLDivElement) => {
                 </div>
             </section>
 
-            <section ref={collectionRef}><motion.section
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                viewport={{ once: true, amount: 0.3 }}
-                className="relative z-20 bg-[#1A202C] py-24"
-            >
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
+            <section ref={collectionRef}>
+                <motion.section
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
                     viewport={{ once: true, amount: 0.3 }}
-                    transition={{ staggerChildren: 0.2 }}
-                    className="container mx-auto px-4 sm:px-6 lg:px-16"
+                    className="relative z-20 bg-[#1A202C] py-24"
                 >
                     <motion.div
-                        variants={{
-                            hidden: { opacity: 0, y: 40 },
-                            visible: { opacity: 1, y: 0 },
-                        }}
-                        transition={{ duration: 0.6 }}
-                        className="mx-auto mb-16 max-w-3xl text-center"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ staggerChildren: 0.2 }}
+                        className="container mx-auto px-4 sm:px-6 lg:px-16"
                     >
-                        <h2 className="mb-6 text-4xl font-bold text-white">
-                            Our <span className="text-[#F2C94C]">Book</span>{" "}
-                            Collection
-                        </h2>
-                        <div className="mx-auto mb-6 h-1 w-24 bg-[#EB5757]"></div>
-                        <p className="text-lg text-gray-300">
-                            Explore our extensive collection of educational
-                            books designed to make learning enjoyable and
-                            effective.
-                        </p>
-                    </motion.div>
+                        <motion.div
+                            variants={{
+                                hidden: { opacity: 0, y: 40 },
+                                visible: { opacity: 1, y: 0 },
+                            }}
+                            transition={{ duration: 0.6 }}
+                            className="mx-auto mb-16 max-w-3xl text-center"
+                        >
+                            <h2 className="mb-6 text-4xl font-bold text-white">
+                                Our <span className="text-[#F2C94C]">Book</span>{" "}
+                                Collection
+                            </h2>
+                            <div className="mx-auto mb-6 h-1 w-24 bg-[#EB5757]"></div>
+                            <p className="text-lg text-gray-300">
+                                Explore our extensive collection of educational
+                                books designed to make learning enjoyable and
+                                effective.
+                            </p>
+                        </motion.div>
 
-                    <motion.div
-                        variants={{
-                            hidden: { opacity: 0, y: 30 },
-                            visible: { opacity: 1, y: 0 },
-                        }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                    >
-                        <GradeSelector />
+                        <motion.div
+                            variants={{
+                                hidden: { opacity: 0, y: 30 },
+                                visible: { opacity: 1, y: 0 },
+                            }}
+                            transition={{ duration: 0.6, delay: 0.3 }}
+                        >
+                            <GradeSelector />
+                        </motion.div>
                     </motion.div>
-                </motion.div>
-            </motion.section></section>
+                </motion.section>
+            </section>
 
             <section className="relative z-20 bg-[#3D2C29] py-24">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -814,7 +823,6 @@ const setAboutRefs = (node: HTMLDivElement) => {
                                         Contact
                                     </Link>
                                 </li>
-                               
                             </ul>
                         </div>
 
