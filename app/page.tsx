@@ -59,8 +59,17 @@ const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
 };
+const books = [
+  { id: 1, title: "Smart Art & Craft", coverImage: "https://res.cloudinary.com/dxmuxo5dk/image/upload/v1747395447/Nursery_Cover_Page_page-0001_jasmnn.jpg" },
+  { id: 2, title: "Genzee-computer", coverImage: "https://res.cloudinary.com/dxmuxo5dk/image/upload/v1747994799/computer_nsljmt.jpg" },
+  { id: 3, title: "Kasturi-Marathi", coverImage: "https://res.cloudinary.com/dxmuxo5dk/image/upload/v1747994999/kasturi_ymfp9w.png" },
+  { id: 4, title: "Ananda Kids", coverImage: "https://res.cloudinary.com/dxmuxo5dk/image/upload/v1747994953/kids_m6ys31.png" },
+  { id: 5, title: "Ananda-Integrated", coverImage: "https://res.cloudinary.com/dxmuxo5dk/image/upload/v1747994266/integrated_an2j9r.png" },
+  { id: 6, title: "Jigyasa", coverImage: "https://res.cloudinary.com/dxmuxo5dk/image/upload/v1747994889/jigyasa_yinpia.png" },
+];
+
 export default function Home() {
-    const [books, setBooks] = useState<Book[]>([]);
+    // const [books, setBooks] = useState<Book[]>([]);
     const [selectedBook, setSelectedBook] = useState<number | null>(null);
     const aboutControls = useAnimation();
     const aboutRawRef = useRef<HTMLDivElement | null>(null);
@@ -82,23 +91,25 @@ export default function Home() {
     });
     const featuredControls = useAnimation();
 
-    useEffect(() => {
-        const fetchBooks = async () => {
-            try {
-                const res = await fetch(`/api/books?featured=true&limit=4`);
-                console.log("Response status:", res.status);
-                const data = await res.json();
-                console.log("Data received:", data);
-                const firstSixBooks = data.slice(2, 6);
-                setBooks(firstSixBooks);
-                // setBooks(data);
-            } catch (error) {
-                console.error("Failed to fetch books", error);
-            }
-        };
 
-        fetchBooks();
-    }, []);
+
+    // useEffect(() => {
+    //     const fetchBooks = async () => {
+    //         try {
+    //             const res = await fetch(`/api/books?featured=true&limit=4`);
+    //             console.log("Response status:", res.status);
+    //             const data = await res.json();
+    //             console.log("Data received:", data);
+    //             const firstSixBooks = data.slice(2, 6);
+    //             setBooks(firstSixBooks);
+    //             // setBooks(data);
+    //         } catch (error) {
+    //             console.error("Failed to fetch books", error);
+    //         }
+    //     };
+
+    //     fetchBooks();
+    // }, []);
     // Trigger animation when sections are in view
     useEffect(() => {
         if (aboutInView) {
@@ -341,9 +352,9 @@ export default function Home() {
                                         <h4 className="text-xl font-bold text-white">
                                             {book.title}
                                         </h4>
-                                        <p className="mt-2 text-sm text-white/80">
+                                        {/* <p className="mt-2 text-sm text-white/80">
                                             Grade {book.grade}
-                                        </p>
+                                        </p> */}
                                         <Button className="mt-4 bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
                                             <BookOpen className="mr-2 h-4 w-4" />
                                             View Details
@@ -403,7 +414,7 @@ export default function Home() {
                                                     )?.title
                                                 }
                                             </h3>
-                                            <p className="mt-1 font-medium text-[#EB5757]">
+                                            {/* <p className="mt-1 font-medium text-[#EB5757]">
                                                 Grade{" "}
                                                 {
                                                     books.find(
@@ -412,9 +423,9 @@ export default function Home() {
                                                             selectedBook,
                                                     )?.grade
                                                 }
-                                            </p>
+                                            </p> */}
                                             <div className="mt-4 space-y-4">
-                                                <p className="text-gray-600">
+                                                {/* <p className="text-gray-600">
                                                     {
                                                         books.find(
                                                             (b) =>
@@ -422,7 +433,7 @@ export default function Home() {
                                                                 selectedBook,
                                                         )?.description
                                                     }
-                                                </p>
+                                                </p> */}
                                                 <div className="border-t pt-4">
                                                     <h4 className="mb-2 font-bold">
                                                         Key Features:
