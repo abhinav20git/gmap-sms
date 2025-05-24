@@ -22,26 +22,30 @@ export async function GET(req: NextRequest) {
     // console.log( books);
     return NextResponse.json(books, { status: 200 });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
+  if (error instanceof Error) {
     console.error("API Error:", error.message, error.stack);
-    return NextResponse.json(
-      { error: "Internal Server Error" },
-      { status: 500 }
-    );
+  } else {
+    console.error("Unexpected error", error);
   }
+  return NextResponse.json(
+    { error: "Internal Server Error" },
+    { status: 500 }
+  );
+}
 }
 
 
-export async function POST(req: NextRequest) {
-  try {
-    await dbConnect();
-    const body = await req.json();
+// export async function POST(req: NextRequest) {
+//   try {
+//     await dbConnect();
+//     const body = await req.json();
 
-    const newBook = await Book.create(body);
-    // console.log(newBook);
-    return NextResponse.json(newBook, { status: 201 });
-  } catch (error) {
-    console.error("Insert Error:", error);
-    return NextResponse.json({ error: "Failed to insert book" }, { status: 500 });
-  }
-}
+//     const newBook = await Book.create(body);
+//     // console.log(newBook);
+//     return NextResponse.json(newBook, { status: 201 });
+//   } catch (error) {
+//     console.error("Insert Error:", error);
+//     return NextResponse.json({ error: "Failed to insert book" }, { status: 500 });
+//   }
+// }

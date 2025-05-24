@@ -1,6 +1,6 @@
 "use client"
 import { Button } from "@/components/ui/button";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
 import { Mail, MapPin } from "lucide-react";
 export default function Contact(){
     return(

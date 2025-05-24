@@ -3,7 +3,7 @@
 import { useState, useRef } from "react"
 import Image from "next/image"
 import { motion, useInView } from "framer-motion"
-import { ChevronLeft, ChevronRight, BookOpen, ShoppingCart } from "lucide-react"
+import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface Book {
@@ -27,10 +27,6 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
 
   const booksPerPage = 8
   const totalPages = Math.ceil(books.length / booksPerPage)
-
-  const indexOfLastBook = currentPage * booksPerPage
-  const indexOfFirstBook = indexOfLastBook - booksPerPage
-  // const currentBooks = books.slice(indexOfFirstBook, indexOfLastBook)
   const currentBooks = books;
   console.log(currentBooks)
   const nextPage = () => {
@@ -66,7 +62,7 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
         animate={isInView ? "show" : "hidden"}
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"
       >
-        {currentBooks.map((book, index) => (
+        {currentBooks.map((book) => (
           <motion.div
             key={book.id}
             variants={item}
@@ -74,15 +70,13 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
             whileHover={{ y: -10, transition: { duration: 0.3 } }}
             onClick={() => setSelectedBook(book)}
           >
-            {/* <div className="relative h-[350px] w-full rounded-lg overflow-hidden shadow-lg bg-red-100">
-              <Image src={book.coverImage}  sizes="100%" alt={book.title} fill className="object-contain" /> */}
             <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg bg-white">
   <Image
     src={book.coverImage}
     alt={book.title}
     fill
     sizes="100%"
-    className="object-cover"
+    className="object-contain"
   />
 
               {/* Book spine effect */}
@@ -195,19 +189,7 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
                   <p className="text-gray-700 mb-6">{selectedBook.description}</p>
                   <div className="flex items-center justify-between mb-6">
                     <div className="text-2xl font-bold text-[#2D3748]">{selectedBook.price}</div>
-                    {/* <div className="flex space-x-2">
-                      <Button className="bg-[#EB5757] hover:bg-[#D64545] text-white">
-                        <ShoppingCart className="h-4 w-4 mr-2" />
-                        Add to Cart
-                      </Button>
-                      <Button
-                        variant="outline"
-                        className="border-[#F2C94C] text-[#F2C94C] hover:bg-[#F2C94C] hover:text-white"
-                      >
-                        <BookOpen className="h-4 w-4 mr-2" />
-                        Preview
-                      </Button>
-                    </div> */}
+                   
                   </div>
                   <div className="border-t pt-6">
                     <h4 className="font-bold mb-2">Book Features:</h4>

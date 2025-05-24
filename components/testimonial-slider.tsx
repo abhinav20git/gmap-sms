@@ -145,7 +145,7 @@ export default function TestimonialSlider() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      nextSlide()
+      nextSlide();
     }, 8000)
 
     return () => clearInterval(interval)

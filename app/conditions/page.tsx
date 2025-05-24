@@ -2,8 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+
 
 const containerVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -55,7 +54,7 @@ export default function TermsConditions() {
                   >
                     www.gmappublication.com
                   </a>{' '}
-                  ("Web Site") and the information and services made available on
+                  (Web Site) and the information and services made available on
                   and through the Web Site. Please read this page carefully. The
                   Terms and Conditions, when agreed to by you, will form a binding
                   Agreement between you and GMAP Publication PRIVATE LIMITED.
@@ -175,11 +174,11 @@ export default function TermsConditions() {
                   pages on the Web Site, as well as any Graphics.
                 </p>
                 <p className="mt-4 text-gray-700">
-                  The "look" and "feel" of the Web Site (including color
+                  The look and feel of the Web Site (including color
                   combinations, button shapes, layout, design, and all other
                   graphical elements) are also protected by Indian Copyright Law and
                   Indian Trademarks Law. All product names, names of services,
-                  trademarks, and service marks ("Marks") are the property of GMAP
+                  trademarks, and service marks (Marks) are the property of GMAP
                   Publication or the property of their respective owners, as
                   indicated. You may not use the Marks for any purpose whatsoever
                   other than as permitted by these Terms and Conditions.
@@ -259,12 +258,12 @@ export default function TermsConditions() {
                   </li>
                   <li>
                     It may not contain copyrighted material (unless you own the
-                    copyright or have the owner's permission to post the copyrighted
+                    copyright or have the owners permission to post the copyrighted
                     material).
                   </li>
                   <li>
                     It may not contain trade secrets (unless you own them or have the
-                    owner's permission to post them).
+                    owners permission to post them).
                   </li>
                   <li>
                     It may not contain material that infringes on the intellectual
@@ -369,8 +368,8 @@ export default function TermsConditions() {
                     authentication measures without proper authorization. Attempting
                     to interfere with service to any User, host, or network,
                     including, without limitation, via means of submitting a virus to
-                    the Web Site, overloading, "flooding", "mailbombing", or
-                    "crashing". Sending unsolicited e-mail, including promotions
+                    the Web Site, overloading, flooding, mailbombing, or
+                    crashing. Sending unsolicited e-mail, including promotions
                     and/or advertising of products or services. Forging any TCP/IP
                     packet header or any part of the header information in any e-mail
                     or newsgroup posting.
@@ -436,7 +435,7 @@ export default function TermsConditions() {
                     own risk. GMAP Publication does not warranty any products
                     purchased through the Web Site or purchased in reliance on
                     information obtained from the Web Site. Warranties on purchased
-                    products, if any, are provided by the product's manufacturer.
+                    products, if any, are provided by the product&apos;s manufacturer.
                   </li>
                   <li>
                     <strong>Accuracy of Information:</strong> GMAP Publication makes
@@ -451,7 +450,7 @@ export default function TermsConditions() {
                   </li>
                   <li>
                     <strong>Disclaimer of Warranties:</strong> THE WEB SITE IS
-                    PROVIDED "AS IS" AND WITHOUT ANY WARRANTY WHATSOEVER. GMAP
+                    PROVIDED AS IS AND WITHOUT ANY WARRANTY WHATSOEVER. GMAP
                     PUBLICATION DISCLAIMS ANY AND ALL EXPRESS AND IMPLIED WARRANTIES
                     WHATSOEVER, INCLUDING WITHOUT LIMITATION, THE WARRANTIES OF
                     MERCHANTABILITY, TITLE, NON-INFRINGEMENT OF THIRD PARTIES RIGHTS,
@@ -469,7 +468,7 @@ export default function TermsConditions() {
                     VULGAR, OR PORNOGRAPHIC IMAGES, PHOTOGRAPH, OR A PICTURE OR
                     ALTERING OR DISTORTING THE IMAGES AVAILABLE UNDER THIS SERVICE IN
                     AN OBSCENE, VULGAR, OR PORNOGRAPHIC MANNER. USER AGREES AND
-                    ACKNOWLEDGES THAT USER SHALL BE SOLELY RESPONSIBLE FOR USER'S
+                    ACKNOWLEDGES THAT USER SHALL BE SOLELY RESPONSIBLE FOR USERS
                     CONDUCT AND THAT GMAP PUBLICATION RESERVES THE RIGHT TO TERMINATE
                     YOUR RIGHTS TO USE THE SERVICE IMMEDIATELY, NOTWITHSTANDING PENAL
                     PROVISIONS UNDER THE INDIAN CYBER LAWS OR ANY OTHER ALLIED LAWS

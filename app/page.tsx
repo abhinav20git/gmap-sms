@@ -7,17 +7,14 @@ import {
     Book,
     BookOpen,
     ChevronRight,
-    GraduationCap,
     Mail,
     MapPin,
-    Phone,
     Sparkle,
     Sticker,
     Users,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import BookShowcase from "@/components/book-showcase";
 import TestimonialSlider from "@/components/testimonial-slider";
 import NewsletterSignup from "@/components/newsletter-signup";
 import GradeSelector from "@/components/grade-selector";
@@ -35,26 +32,6 @@ interface Book {
     price: string;
     category: string;
 }
-// const cards = [
-//   {
-//     title: 'Comprehensive Curriculum',
-//     description: 'Our books cover the entire curriculum from Kindergarten to Grade 12, aligned with national education standards.',
-//     icon: BookOpen,
-//     color: '#EB5757',
-//   },
-//   {
-//     title: 'Expert Authors',
-//     description: 'Our books are written by experienced educators and subject matter experts to ensure accuracy and relevance.',
-//     icon: GraduationCap,
-//     color: '#F2C94C',
-//   },
-//   {
-//     title: 'Student-Centered Approach',
-//     description: 'We design our books with students in mind, making learning engaging, accessible, and effective.',
-//     icon: Users,
-//     color: '#2D3748',
-//   },
-// ];
 const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
@@ -92,26 +69,7 @@ export default function Home() {
     const featuredControls = useAnimation();
 
 
-
-    // useEffect(() => {
-    //     const fetchBooks = async () => {
-    //         try {
-    //             const res = await fetch(`/api/books?featured=true&limit=4`);
-    //             console.log("Response status:", res.status);
-    //             const data = await res.json();
-    //             console.log("Data received:", data);
-    //             const firstSixBooks = data.slice(2, 6);
-    //             setBooks(firstSixBooks);
-    //             // setBooks(data);
-    //         } catch (error) {
-    //             console.error("Failed to fetch books", error);
-    //         }
-    //     };
-
-    //     fetchBooks();
-    // }, []);
-    // Trigger animation when sections are in view
-    useEffect(() => {
+useEffect(() => {
         if (aboutInView) {
             aboutControls.start("visible");
         }
@@ -327,7 +285,7 @@ export default function Home() {
 
                     {/* Animated Book Cards */}
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-                        {books.map((book, index) => (
+                        {books.map((book) => (
                             <motion.div
                                 key={book.id}
                                 className="group"

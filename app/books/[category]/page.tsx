@@ -19,7 +19,6 @@ import {
     FileText,
     Globe,
     Mail,
-    Phone,
     MapPin,
 } from "lucide-react";
 import EnhancedCategoryHero from "@/components/enhanced-category-hero";
@@ -29,7 +28,6 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import Footer from "@/components/shared/footer";
 import Link from "next/link";
 
 interface Book {
@@ -42,7 +40,7 @@ interface Book {
     category: string;
 }
 
-let data: unknown
+
 const videoSources: Record<string, string> = {
     "art-craft": "6QDvQouxwVA",
     computer: "vmhd2ezFpHE",
@@ -95,10 +93,10 @@ export default function BooksCategoryPage() {
                                 </p>
 
                                 <div className="rounded-md border-l-4 border-red-400 bg-red-50 p-4 text-sm text-gray-700 italic">
-                                    "Her progressive tenure at Sharada Mandir
+                                    Her progressive tenure at Sharada Mandir
                                     (Goa), DAV Public School, and Indus
                                     International School established her as one
-                                    of the most admired mentors in the field."
+                                    of the most admired mentors in the field.
                                 </div>
 
                                 <p>
@@ -144,10 +142,10 @@ export default function BooksCategoryPage() {
                                 </p>
 
                                 <div className="rounded-md border-l-4 border-red-400 bg-red-50 p-4 text-sm text-gray-700 italic">
-                                    "She voluntarily taught computer skills to
+                                    She voluntarily taught computer skills to
                                     mute and deaf children at the Maharashtra
                                     Fellowship for Deaf—a testament to her
-                                    compassion and commitment."
+                                    compassion and commitment.
                                 </div>
 
                                 <p>
@@ -339,10 +337,10 @@ export default function BooksCategoryPage() {
                                 </p>
 
                                 <div className="rounded-md border-l-4 border-red-400 bg-red-50 p-4 text-sm text-gray-700 italic">
-                                    "She was invited twice to UK and once to
+                                    She was invited twice to UK and once to
                                     Dubai in recognition to her leadership role
                                     that she anchored in leading schools of the
-                                    city."
+                                    city.
                                 </div>
 
                                 <p>
@@ -374,7 +372,7 @@ export default function BooksCategoryPage() {
                                 <p>
                                     She is a great prator and a motivational
                                     speaker. The book, Ananda an integrated
-                                    course book series " – A navigator to your
+                                    course book series-A navigator to your
                                     own true self is a maiden attempt by her and
                                     she aspires to pen many more books in
                                     future.
@@ -424,7 +422,7 @@ export default function BooksCategoryPage() {
                                     <p className="text-gray-600">
                                         Art helps children think outside the box
                                         and encourages imaginative thinking.
-                                        It's a vital tool for solving real-world
+                                        It&apos;s a vital tool for solving real-world
                                         problems and generating innovative
                                         ideas.
                                     </p>
@@ -435,7 +433,7 @@ export default function BooksCategoryPage() {
                                     </h4>
                                     <p className="text-gray-600">
                                         Art activates multiple senses and
-                                        engages children's brains, enhancing
+                                        engages children&apos;s brains, enhancing
                                         cognitive development through playful
                                         sensory experiences.
                                     </p>
@@ -522,7 +520,7 @@ export default function BooksCategoryPage() {
                                 learning both relevant and future-ready.
                             </p>
                             <p className="leading-relaxed text-gray-700">
-                                The author's insights and expertise shine
+                                The authors insights and expertise shine
                                 through every book in the series, ensuring a
                                 well-rounded and engaging educational journey
                                 aligned with the NEP-2020 guidelines.
@@ -684,8 +682,8 @@ export default function BooksCategoryPage() {
                                     establish local flavour and relevance.
                                     Topics are presented in a lucid style in the
                                     form of prose and poems. Functional grammar
-                                    and its uses remain key features. "Reading
-                                    for Fun" is an added element for recreation
+                                    and its uses remain key features. &quot;Reading
+                                    for Fun&quot; is an added element for recreation
                                     and reflection.
                                 </li>
                                 <li>
@@ -700,12 +698,12 @@ export default function BooksCategoryPage() {
                                     Topics relevant to the theme are carefully
                                     selected with a moderate difficulty level,
                                     aligning with the sharp understanding of
-                                    today's children. Colourful images are
+                                    today&apos;s children. Colourful images are
                                     incorporated to make learning engaging.
                                 </li>
                                 <li>
                                     <strong>Mathematics:</strong> Concepts are
-                                    introduced in sync with the book's theme.
+                                    introduced in sync with the book&apos;s theme.
                                     Several practice worksheets are included to
                                     reinforce learning.
                                 </li>
@@ -753,8 +751,8 @@ export default function BooksCategoryPage() {
                                     establish local flavour and relevance.
                                     Topics are presented in a lucid style in the
                                     form of prose and poems. Functional grammar
-                                    and its uses remain key features. "Reading
-                                    for Fun" is an added element for recreation
+                                    and its uses remain key features. &quot;Reading
+                                    for Fun&quot; is an added element for recreation
                                     and reflection.
                                 </li>
                                 <li>
@@ -769,12 +767,12 @@ export default function BooksCategoryPage() {
                                     Topics relevant to the theme are carefully
                                     selected with a moderate difficulty level,
                                     aligning with the sharp understanding of
-                                    today's children. Colourful images are
+                                    today&quot;s children. Colourful images are
                                     incorporated to make learning engaging.
                                 </li>
                                 <li>
                                     <strong>Mathematics:</strong> Concepts are
-                                    introduced in sync with the book's theme.
+                                    introduced in sync with the book&apos;s theme.
                                     Several practice worksheets are included to
                                     reinforce learning.
                                 </li>
@@ -807,7 +805,7 @@ export default function BooksCategoryPage() {
                                         <BookOpen className="feature-icon" />
                                     </div>
                                     <h4 className="mb-2 text-lg font-bold">
-                                        Educators' Perspective
+                                        Educators Perspective
                                     </h4>
                                     <p className="text-gray-600">
                                         Educators tell us that art encourages
@@ -823,7 +821,7 @@ export default function BooksCategoryPage() {
                                         <Award className="feature-icon" />
                                     </div>
                                     <h4 className="mb-2 text-lg font-bold">
-                                        Therapists' Insight
+                                        Therapists Insight
                                     </h4>
                                     <p className="text-gray-600">
                                         Therapists tell us that art is valuable
@@ -839,7 +837,7 @@ export default function BooksCategoryPage() {
                                         <User className="feature-icon" />
                                     </div>
                                     <h4 className="mb-2 text-lg font-bold">
-                                        Artists' View
+                                        Artist&apos;s View
                                     </h4>
                                     <p className="text-gray-600">
                                         Artists tell us that art is important
@@ -872,7 +870,7 @@ export default function BooksCategoryPage() {
                                         <GraduationCap className="feature-icon" />
                                     </div>
                                     <h4 className="mb-2 text-lg font-bold">
-                                        Children's Experience
+                                        Children&apos;s Experience
                                     </h4>
                                     <p className="text-gray-600">
                                         Children tell us that art is fun, an
@@ -884,7 +882,7 @@ export default function BooksCategoryPage() {
                                         <BookText className="feature-icon" />
                                     </div>
                                     <h4 className="mb-2 text-lg font-bold">
-                                        Parents' Thoughts
+                                        Parent&apos;s Thoughts
                                     </h4>
                                     <p className="text-gray-600">
                                         Parents tell us that art is vital to
@@ -922,7 +920,7 @@ export default function BooksCategoryPage() {
                                         <GraduationCap className="feature-icon" />
                                     </div>
                                     <h4 className="mb-2 text-lg font-bold">
-                                        Teacher’s Guide
+                                        Teachers Guide
                                     </h4>
                                     <p className="text-gray-600">
                                         Comprehensive guides support efficient
@@ -1153,7 +1151,7 @@ export default function BooksCategoryPage() {
                                     </h4>
                                     <p className="text-gray-600">
                                         कस्तुरी मराठी पाठ्य पुस्तकाची रचना
-                                        'राज्य मराठी विकास संस्था' यांच्या शासन
+                                        &apos;राज्य मराठी विकास संस्था&apos; यांच्या शासन
                                         निर्णयानुसार केली आहे.
                                     </p>
                                 </div>
@@ -1284,17 +1282,14 @@ export default function BooksCategoryPage() {
                     <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
                         <div className="resource-card">
                             <h4 className="mb-2 text-lg font-bold">
-                                Teacher's Guides
+                                Teachers Guides
                             </h4>
                             <p className="mb-4 text-gray-600">
                                 Detailed lesson plans, teaching strategies, and
                                 answer keys for all exercises in the student
                                 books.
                             </p>
-                            {/* <Button className="resource-button">
-                                <Download className="mr-2 h-4 w-4" />
-                                Download Sample
-                            </Button> */}
+                           
                         </div>
                         <div className="resource-card">
                             <h4 className="mb-2 text-lg font-bold">
@@ -1305,10 +1300,6 @@ export default function BooksCategoryPage() {
                                 tools to assess student progress throughout the
                                 year.
                             </p>
-                            {/* <Button className="resource-button">
-                                <Download className="mr-2 h-4 w-4" />
-                                Download Sample
-                            </Button> */}
                         </div>
                         <div className="resource-card">
                             <h4 className="mb-2 text-lg font-bold">
@@ -1318,10 +1309,6 @@ export default function BooksCategoryPage() {
                                 PowerPoint presentations and digital flashcards
                                 to enhance classroom instruction and engagement.
                             </p>
-                            {/* <Button className="resource-button">
-                                <Download className="mr-2 h-4 w-4" />
-                                Download Sample
-                            </Button> */}
                         </div>
                         <div className="resource-card">
                             <h4 className="mb-2 text-lg font-bold">
@@ -1331,10 +1318,6 @@ export default function BooksCategoryPage() {
                                 Additional practice worksheets and activities
                                 for reinforcement, remediation, or enrichment.
                             </p>
-                            {/* <Button className="resource-button">
-                                <Download className="mr-2 h-4 w-4" />
-                                Download Sample
-                            </Button> */}
                         </div>
                     </div>
 
@@ -1456,7 +1439,7 @@ export default function BooksCategoryPage() {
                         transition={{ duration: 0.6 }}
                         viewport={{ once: true }}
                     >
-                        <h2 className="mb-6 text-4xl font-bold text-white">
+                        <h2 className="mb-6 text-4xl font-bold text-white  mt-8">
                             About the{" "}
                             <span className="text-[#F2C94C]">Series</span>
                         </h2>

@@ -6,10 +6,10 @@ import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
 import { Play, Pause, Volume2, VolumeX, Maximize, Minimize } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
-
+// import type { Player } from "youtube-player/dist/types";
 declare global {
   interface Window {
-    YT: any;
+    YT: typeof YT;
     onYouTubeIframeAPIReady: () => void;
   }
 }
@@ -165,7 +165,8 @@ export default function EnhancedCategoryHero({ category,subtitle, videoSrc }: En
       }
     }
   }, [])
-  const playerRef = useRef<any>(null)
+  // const playerRef = useRef<any>(null)
+  const playerRef = useRef<YT.Player | null>(null);
 
 useEffect(() => {
   const loadYouTubeAPI = () => {
@@ -189,13 +190,13 @@ useEffect(() => {
         rel: 0,
       },
       events: {
-        onReady: (event: any) => {
+        onReady: (event: YT.PlayerEvent) => {
           if (isMuted) event.target.mute()
           else event.target.unMute()
 
           if (isPlaying) event.target.playVideo()
         },
-        onStateChange: (event: any) => {
+        onStateChange: (event: YT.OnStateChangeEvent) => {
           if (event.data === window.YT.PlayerState.ENDED) {
             setIsPlaying(false)
           }
