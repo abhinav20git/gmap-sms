@@ -72,7 +72,7 @@
 .book-3d-spine {
   width: 20px;
   height: 100%;
-  background: linear-gradient(to right, #eb5757, #f2c94c);
+  background: linear-gradient(to right);
   transform: rotateY(90deg) translateZ(-10px) translateX(-10px);
   display: flex;
   align-items: center;

@@ -76,7 +76,7 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
     alt={book.title}
     fill
     sizes="100%"
-    className="object-contain"
+    className="object-contain "
   />
 
               {/* Book spine effect */}
@@ -167,20 +167,20 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
               <div className="flex flex-col md:flex-row gap-8">
                 <div className="relative w-full md:w-1/3 aspect-[3/4] rounded-lg overflow-hidden shadow-lg">
                   <div className="book-3d-container">
-                    <div className="book-3d">
+                    {/* <div className="book-3d"> */}
                       <div className="book-3d-front">
                         <Image
                           src={selectedBook.coverImage || "/placeholder.svg"}
                           alt={selectedBook.title}
                           fill
-                          className="object-cover"
+                          className="object-contain"
                         />
                       </div>
-                      <div className="book-3d-back"></div>
-                      <div className="book-3d-spine">
+                      {/* <div className="book-3d-back"></div> */}
+                      {/* <div className="book-3d-spine">
                         <span className="book-3d-spine-title">{selectedBook.title}</span>
-                      </div>
-                    </div>
+                      </div> */}
+                    {/* </div> */}
                   </div>
                 </div>
                 <div className="flex-1">
@@ -194,7 +194,7 @@ export default function AnimatedBookGrid({ books }: AnimatedBookGridProps) {
                   <div className="border-t pt-6">
                     <h4 className="font-bold mb-2">Book Features:</h4>
                     <ul className="list-disc list-inside space-y-1 text-gray-700">
-                      <li>Comprehensive coverage of all language skills</li>
+                      <li>Comprehensive coverage of skills</li>
                       <li>Engaging activities and exercises</li>
                       <li>Colorful illustrations and examples</li>
                       <li>Assessment questions at the end of each chapter</li>
