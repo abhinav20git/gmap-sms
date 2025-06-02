@@ -4,13 +4,18 @@ import Image from "next/image";
 import {
     AlignCenterHorizontal,
     Aperture,
+    ArrowRight,
     Book,
     BookOpen,
+    Brain,
     ChevronRight,
+    Heart,
     Mail,
     MapPin,
     Sparkle,
+    Sparkles,
     Sticker,
+    Target,
     Users,
 } from "lucide-react";
 
@@ -51,6 +56,215 @@ export default function Home() {
     const aboutControls = useAnimation();
     const aboutRawRef = useRef<HTMLDivElement | null>(null);
     const collectionRef = useRef<HTMLDivElement | null>(null);
+
+//     const cardVariants = {
+//     hidden: {
+//       opacity: 0,
+//       y: 50,
+//       scale: 0.9,
+//     },
+//     visible: {
+//       opacity: 1,
+//       y: 0,
+//       scale: 1,
+//       transition: {
+//         duration: 0.6,
+//         ease: "easeOut",
+//       },
+//     },
+//   }
+
+//   const iconVariants = {
+//     hidden: { scale: 0, rotate: -180 },
+//     visible: {
+//       scale: 1,
+//       rotate: 0,
+//       transition: {
+//         duration: 0.8,
+//         ease: "easeOut",
+//         delay: 0.2,
+//       },
+//     },
+//     hover: {
+//       scale: 1.1,
+//       rotate: 5,
+//       transition: {
+//         duration: 0.3,
+//       },
+//     },
+//   }
+
+//   const containerVariants = {
+//     hidden: {},
+//     visible: {
+//       transition: {
+//         staggerChildren: 0.2,
+//       },
+//     },
+//   }
+
+//   const features = [
+//     {
+//       title: "Divergent Thinking",
+//       description:
+//         "Divergent Thinking is the process of generating multiple, unique solutions for a problem. Different valuable ideas are explored before coming up with the one that best solves the problem.",
+//       color: "#EB5757",
+//       bgGradient: "from-red-50 to-red-100",
+//       icon: Sparkles,
+//       iconBg: "bg-gradient-to-br from-red-400 to-red-600",
+//     },
+//     {
+//       title: "Experiential Learning",
+//       description:
+//         'Experiential learning is the process of learning through experience and is more specifically defined as "learning through reflection on doing."',
+//       color: "#F2C94C",
+//       bgGradient: "from-yellow-50 to-yellow-100",
+//       icon: BookOpen,
+//       iconBg: "bg-gradient-to-br from-yellow-400 to-yellow-600",
+//     },
+//     {
+//       title: "Social and Emotional Learning",
+//       description:
+//         "Social and Emotional Learning is the process through which we acquire and apply the knowledge, skills, and attitudes to understand emotions, achieve goals, feel and show empathy for others.",
+//       color: "#2D9CDB",
+//       bgGradient: "from-blue-50 to-blue-100",
+//       icon: Heart,
+//       iconBg: "bg-gradient-to-br from-blue-400 to-blue-600",
+//     },
+//     {
+//       title: "Metacognitive Awareness",
+//       description:
+//         "To solve and evaluate tasks cognitively means it is essential to think about one's own thinking — a process known as metacognition. Developing this awareness helps learners take charge of their own learning.",
+//       color: "#27AE60",
+//       bgGradient: "from-green-50 to-green-100",
+//       icon: Brain,
+//       iconBg: "bg-gradient-to-br from-green-400 to-green-600",
+//     },
+//     {
+//       title: "Piagetian Alignment",
+//       description: "Piagetian Alignment is aligning of the curriculum in the development stages of the child.",
+//       color: "#F2994A",
+//       bgGradient: "from-orange-50 to-orange-100",
+//       icon: Target,
+//       iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
+//     },
+//     {
+//       title: "Cooperative Learning",
+//       description:
+//         "Cooperative learning is the instruction use of small groups so students work together to maximize their own and each other's learning.",
+//       color: "#9B51E0",
+//       bgGradient: "from-purple-50 to-purple-100",
+//       icon: Users,
+//       iconBg: "bg-gradient-to-br from-purple-400 to-purple-600",
+//     },
+//   ]
+
+const cardVariants = {
+    hidden: {
+      opacity: 0,
+      y: 50,
+      scale: 0.9,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  }
+
+  const iconVariants = {
+    hidden: { scale: 0, rotate: -180 },
+    visible: {
+      scale: 1,
+      rotate: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+        delay: 0.2,
+      },
+    },
+    hover: {
+      scale: 1.1,
+      rotate: 5,
+      transition: {
+        duration: 0.3,
+      },
+    },
+  }
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  }
+
+  const features = [
+    {
+      title: "Divergent Thinking",
+      description:
+        "Divergent Thinking is the process of generating multiple, unique solutions for a problem. Different valuable ideas are explored before coming up with the one that best solves the problem.",
+      color: "#EB5757",
+      bgGradient: "from-red-50 to-red-100",
+      icon: Sparkles,
+      iconBg: "bg-gradient-to-br from-red-400 to-red-600",
+    },
+    {
+      title: "Experiential Learning",
+      description:
+        'Experiential learning is the process of learning through experience and is more specifically defined as "learning through reflection on doing."',
+      color: "#F2C94C",
+      bgGradient: "from-yellow-50 to-yellow-100",
+      icon: BookOpen,
+      iconBg: "bg-gradient-to-br from-yellow-400 to-yellow-600",
+    },
+    {
+      title: "Social and Emotional Learning",
+      description:
+        "Social and Emotional Learning is the process through which we acquire and apply the knowledge, skills, and attitudes to understand emotions, achieve goals, feel and show empathy for others.",
+      color: "#2D9CDB",
+      bgGradient: "from-blue-50 to-blue-100",
+      icon: Heart,
+      iconBg: "bg-gradient-to-br from-blue-400 to-blue-600",
+    },
+    {
+      title: "Metacognitive Awareness",
+      description:
+        "To solve and evaluate tasks cognitively means it is essential to think about one's own thinking — a process known as metacognition. Developing this awareness helps learners take charge of their own learning.",
+      color: "#27AE60",
+      bgGradient: "from-green-50 to-green-100",
+      icon: Brain,
+      iconBg: "bg-gradient-to-br from-green-400 to-green-600",
+    },
+    {
+      title: "Piagetian Alignment",
+      description: "Piagetian Alignment is aligning of the curriculum in the development stages of the child.",
+      color: "#F2994A",
+      bgGradient: "from-orange-50 to-orange-100",
+      icon: Target,
+      iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
+    },
+    {
+      title: "Cooperative Learning",
+      description:
+        "Cooperative learning is the instruction use of small groups so students work together to maximize their own and each other's learning.",
+      color: "#9B51E0",
+      bgGradient: "from-purple-50 to-purple-100",
+      icon: Users,
+      iconBg: "bg-gradient-to-br from-purple-400 to-purple-600",
+    },
+  ]
+
+  const handleCardClick = (title: string) => {
+    console.log(`Clicked on: ${title}`)
+    // Add your click handler logic here
+  }
 
     const { ref: aboutInViewRef, inView: aboutInView } = useInView({
         triggerOnce: true,
@@ -161,102 +375,146 @@ useEffect(() => {
             </section>
 
             {/* About Section */}
-            <section
-                id="about"
-                className="relative z-20 py-24"
-                ref={setAboutRefs}
-            >
-                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                    <motion.div
-                        className="mx-auto mb-16 max-w-3xl text-center"
-                        variants={fadeInUp}
-                        initial="hidden"
-                        animate={aboutControls}
-                    >
-                        <h2 className="mb-6 text-4xl font-bold">
-                            <span className="text-[#EB5757]">About</span> GMAP
-                            Publication
-                        </h2>
-                        <div className="mx-auto mb-6 h-1 w-24 bg-[#F2C94C]"></div>
-                        <p className="text-lg text-gray-600">
-                            For over two decades, GMAP Publication has been at
-                            the forefront of educational publishing, creating
-                            high-quality learning materials that inspire
-                            students and support teachers.
-                        </p>
-                    </motion.div>
+            <section className="relative py-24 overflow-hidden">
+      {/* Background Elements */}
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-blue-50"></div>
+      <div className="absolute top-0 left-0 w-72 h-72 bg-yellow-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse"></div>
+      <div className="absolute top-0 right-0 w-72 h-72 bg-red-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse delay-1000"></div>
+      <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-pulse delay-2000"></div>
 
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-                        {[
-                            {
-                                title: "Divergent Thinking",
-                                description:
-                                    "Divergent Thinking is the process of generating multiple, unique solutions for a problem. Different valuable ideas are explored before coming up with the one that best solves the problem.",
-                                color: "#EB5757",
-                                icon: Sparkle,
-                            },
-                            {
-                                title: "Experiential Learning",
-                                description:
-                                    "Experiential learning is the process of learning through experience and is more specifically defined as “learning through reflection on doing.”",
-                                color: "#F2C94C",
-                                icon: Book,
-                            },
-                            {
-                                title: "Social and Emotional Learning",
-                                description:
-                                    "Social and Emotional Learning is the process through which we acquire and apply the knowledge, skills, and attitudes to understand emotions, achieve goals, feel and show empathy for others, establish and maintain positive relationships, and make responsible decisions.",
-                                color: "#2D9CDB",
-                                icon: Sticker,
-                            },
-                            {
-                                title: "Metacognitive Awareness",
-                                description:
-                                    "To solve and evaluate tasks cognitively means it is essential to think about one’s own thinking — a process known as metacognition. Developing this awareness helps learners take charge of their own learning.",
-                                color: "#27AE60",
-                                icon: Aperture,
-                            },
-                            {
-                                title: "Piagetian Alignment",
-                                description:
-                                    "Piagetian Alignment is aligning of the curriculum in the development stages of the child.",
-                                color: "#F2994A",
-                                icon: AlignCenterHorizontal,
-                            },
-                            {
-                                title: "Cooperative Learning",
-                                description:
-                                    "Cooperative learning is the instruction use of small groups so students work together to maximize their own and each other’s learning.",
-                                color: "#9B51E0",
-                                icon: Users,
-                            },
-                        ].map((card, index) => (
-                            <motion.div
-                                key={index}
-                                className={`rounded-lg border-t-4 bg-white p-8 shadow-lg transition-transform duration-300 hover:-translate-y-2`}
-                                style={{ borderTopColor: card.color }}
-                                variants={fadeInUp}
-                                initial="hidden"
-                                animate={aboutControls}
-                                transition={{ delay: 0.1 * index }}
-                            >
-                                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF5E1]">
-                                    <card.icon
-                                        className="h-8 w-8"
-                                        style={{ color: card.color }}
-                                    />
-                                </div>
-                                <h3 className="mb-4 text-xl font-bold">
-                                    {card.title}
-                                </h3>
-                                <p className="text-gray-600">
-                                    {card.description}
-                                </p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div
+          className="mx-auto mb-16 max-w-3xl text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <motion.h2
+            className="mb-6 text-4xl md:text-5xl font-bold"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <span className="text-[#EB5757]">About</span> GMAP Publication
+          </motion.h2>
+          <motion.div
+            className="mx-auto mb-6 h-1 w-24 bg-gradient-to-r from-[#F2C94C] to-[#EB5757] rounded-full"
+            initial={{ width: 0 }}
+            whileInView={{ width: 96 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+          ></motion.div>
+          <motion.p
+            className="text-lg text-gray-600 leading-relaxed"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            viewport={{ once: true }}
+          >
+            For over two decades, GMAP Publication has been at the forefront of educational publishing, creating
+            high-quality learning materials that inspire students and support teachers.
+          </motion.p>
+        </motion.div>
+
+        <motion.div
+          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+        >
+          {features.map((feature, index) => (
+            <motion.div
+              key={index}
+              className={`group relative rounded-2xl bg-gradient-to-br ${feature.bgGradient} p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-white/50 backdrop-blur-sm overflow-hidden cursor-pointer select-none`}
+              variants={cardVariants}
+              whileHover={{
+                y: -8,
+                transition: { duration: 0.3 },
+              }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => handleCardClick(feature.title)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  handleCardClick(feature.title)
+                }
+              }}
+            >
+              {/* Card Background Effect */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+              {/* Top Border */}
+              <div
+                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r pointer-events-none"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, ${feature.color}, ${feature.color}80)`,
+                }}
+              ></div>
+
+              <div className="relative z-10">
+                {/* Icon */}
+                <motion.div
+                  className={`mb-6 flex h-16 w-16 items-center justify-center rounded-2xl ${feature.iconBg} shadow-lg cursor-pointer`}
+                  variants={iconVariants}
+                  whileHover="hover"
+                >
+                  <feature.icon className="h-8 w-8 text-white pointer-events-none" />
+                </motion.div>
+
+                {/* Content */}
+                <motion.h3
+                  className="mb-4 text-xl font-bold text-gray-800 group-hover:text-gray-900 transition-colors duration-300 cursor-pointer"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.3 }}
+                  viewport={{ once: true }}
+                >
+                  {feature.title}
+                </motion.h3>
+
+                <motion.p
+                  className="text-gray-600 leading-relaxed group-hover:text-gray-700 transition-colors duration-300 cursor-pointer"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                  viewport={{ once: true }}
+                >
+                  {feature.description}
+                </motion.p>
+
+              </div>
+
+              {/* Floating Elements */}
+              <div className="absolute -top-2 -right-2 w-20 h-20 bg-gradient-to-br from-white/20 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+              <div className="absolute -bottom-2 -left-2 w-16 h-16 bg-gradient-to-tr from-white/10 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 pointer-events-none"></div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Call to Action */}
+        {/* <motion.div
+          className="mt-16 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          viewport={{ once: true }}
+        >
+          <motion.button
+            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-[#EB5757] to-[#F2994A] text-white font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => console.log("Explore Publications clicked")}
+          >
+            Explore Our Publications
+            <ArrowRight className="ml-2 h-5 w-5 pointer-events-none" />
+          </motion.button>
+        </motion.div> */}
+      </div>
+    </section>
 
             {/* Featured Books Section */}
 
@@ -310,9 +568,7 @@ useEffect(() => {
                                         <h4 className="text-xl font-bold text-white">
                                             {book.title}
                                         </h4>
-                                        {/* <p className="mt-2 text-sm text-white/80">
-                                            Grade {book.grade}
-                                        </p> */}
+                                    
                                         <Button className="mt-4 bg-[#F2C94C] text-white shadow-md hover:bg-[#E6B93C]">
                                             <BookOpen className="mr-2 h-4 w-4" />
                                             View Details
